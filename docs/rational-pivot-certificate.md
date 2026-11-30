@@ -85,7 +85,8 @@ python certificate_review/independent_certificate_checks.py
 
 **只限本地：** 页上别处提到的 `(8192,16)`、`(16384,16)`、`(4096,128)` 三个点各有证书 JSON，
 但**从未进入任何一次提交**，只有本机结果目录里有 ⇒ 公开检出里对它们做 `--verify` 必然失败。
-它们的数值与用途见 [docs/finite-q-bias.md](finite-q-bias.md)、[docs/matched-budget-lever.md](matched-budget-lever.md)；
+它们的数值与用途记在 `docs/finite-q-bias.md`、`docs/matched-budget-lever.md` 两份本机记录里；
+这两份同样**从未进入任何一次提交**，因此不在这里给链接（2026-12-01 更正：此前给的是死链）。
 正式区间只取上表 `(4096,16)` 那条，不依赖这三个点。
 
 Windows / Python 3.14.10，本次生成最紧证书墙钟约 106.22 秒，完整控制网格约 353.6 秒；此为认证耗时，不是源运动发现成本，不能混入原协议 A 的搜索预算比较。测试现有 23 项通过（2026-12-01 更正；13 项是 2026-11 月的记录，此后的新增测试含 `--verify` 前置检查的负控），另有独立有限反例搜索与数学审查。最紧证书已由独立审查者完整 `--verify` 通过（135.99 秒）；根 Manager 亦独立完整复算通过。审查报告已作最终验收。

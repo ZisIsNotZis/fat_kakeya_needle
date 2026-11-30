@@ -2,13 +2,19 @@
 
 **日期**：2026-12-01
 
-**验收提交**：**引入本文件的那个提交**。`COMPLETION.md` 无法在自身正文里印出自己所在的哈希
-（写入时它还不存在），所以这一行只给定义，不给哈希：要拿到它，看
-[`PROJECTS.md`](https://github.com/ZisIsNotZis/PROJECTS.md) 里本项目的「提交」列，或直接在该列链接所指的
-提交上能看到本文件。注意本文件所在的仓是 `fat_kakeya_needle`，`PROJECTS.md` 是另一个仓，所以这里给绝对地址。
+**引入本文件的提交**：`4df59d0`（首个把 `COMPLETION.md` 写入树的提交，父 `773c3b8`）。
+本文件**正文内容**之后又有结项修正，因此最新内容所在提交不必等于 `4df59d0`——以
+`git log --oneline -- COMPLETION.md` 在发布顶端的输出为准。
+
+**验收提交**：以总索引里本项目的「提交」列为准，本文件不重复印（避免两处不一致）：看
+[`PROJECTS.md`](https://github.com/ZisIsNotZis/auto-dead-serious/blob/main/PROJECTS.md) 里本项目的「提交」列。
+本文件所在的仓是 `fat_kakeya_needle`，而 `PROJECTS.md` 住在另一个仓 `auto-dead-serious`，
+所以这里只能给绝对地址（默认分支 `main`）。
+（2026-12-01 更正：此处曾写作 `https://github.com/ZisIsNotZis/PROJECTS.md`——那个仓不存在，交付标记里
+指向自己总索引的链接是 404。）
 
 **证据提交**：`773c3b865ff6347d7f11dd2b9693af7aa7931892` —— 下文全部结论所依据的代码与文档状态。
-本文件只加标记，不改任何读数。
+引入本文件及其后的结项修正都只改文字，**不改任何读数、区间、证据等级或证书 JSON**。
 
 ## 验收范围
 
@@ -30,7 +36,9 @@ python3 certificate_review/centered_overlap_checks.py
 python3 certificate_review/log_certificate_checks.py
 ```
 
-**公开可复验的就是这四条**（`STATUS.md` §发布范围同文）：源、证书 JSON 与代码都在树内。
+**公开可复验的就是上面这五条**（`STATUS.md` §最小复现同文）：源、证书 JSON 与代码都在树内。
+数法是**行数**，不是条目类别：五条命令 = 一条下界、一条证书 `--verify`、一条三文件单测、两条独立检查。
+（2026-12-01 更正：此处与 `STATUS.md` 原写「四条」，而紧挨着的命令块列五行、下方实测表也是五行，属手写数与实际条目不符。）
 
 实测（`git archive 773c3b8` 的 432 文件导出，Python 3.14.10）：
 
@@ -94,7 +102,7 @@ python3 certificate_review/log_certificate_checks.py
 
 | 检查 | 结果 |
 |---|---|
-| 干净导出（432 文件）四条公开命令 | 全 `rc=0` |
+| 干净导出五行公开命令 | 全 `rc=0`（见上表逐行回执） |
 | 单测 | `Ran 23 tests … OK` |
 | 证书回执 | `verified N=6013574, upper=3006787/8388608` |
 | `--verify` 前置检查红臂 | 缺文件 / 不可解析 / `q` 不符 / `seed`·`input_sha256` 不符 ⇒ 均在**计算前**非零退出并点名（919 s → 0.14 s） |
@@ -102,11 +110,13 @@ python3 certificate_review/log_certificate_checks.py
 
 ## 已知限制
 
-- **公开复验的范围**是上表四条。三份证书 JSON（`q8192_m16`、`q16384_m16`、`q4096_m128`）从未进入
+- **公开复验的范围**是上表五条。三份证书 JSON（`q8192_m16`、`q16384_m16`、`q4096_m128`）从未进入
   任何一次提交；页上已标「仅本地」。选「标为仅本地」而非「发证」，是因为发证须先各自重算
   一遍才知道文件是真的（约 919 s 计算）。
 - **`python` 需写作 `python3`**（页上已注明）；`WORKSPACE.md` 的 Linux 路径与 sleep/nohup 是历史环境。
-- 工作副本落后 `master` 一大片未跟踪改动，与本交付无关；头部文档的提交走临时索引。
+- 工作副本落后 `master` 一大片未跟踪改动；头部文档的提交走临时索引。**这不是「与本交付无关」一句就能结束的**：
+  哪些本地文件承载了发布件里没有的证据、每条是「进树」还是「仅本地」，逐条列在
+  [`LOCAL_EVIDENCE.md`](LOCAL_EVIDENCE.md)。结论：能被读者复验的部分已全部进树，其余明写为仅本地。
 - 两个历史判定行（`docs/philosophy.md:66`、`:89`）保留原文，各带一个括注指向
   `STATUS.md` §发布边界「不追溯改写的判定记录」——不追溯改写，但就地可判。
 
