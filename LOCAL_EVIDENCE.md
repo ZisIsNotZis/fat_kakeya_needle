@@ -63,20 +63,58 @@
 
 ## 3. 这张表怎么验
 
+**第一条在「有本机文件的那个工作副本」里跑**（干净检出里这五个文件本来就不存在，跑出来是空表）；
+**第二条在哪里跑都行**，它只查提交对象。
+
 ```sh
-# 本清单只对发布顶端 4df59d0 成立；换提交要重算
-git ls-tree -r --name-only 4df59d0 > /tmp/pub.txt
+# 在工作副本根执行。清单写进仓内被忽略的 .tmp/——不在 /tmp，因为读者在 /tmp 里造的文件
+# 重启就可能消失，而且写完不会出现在他正在看的这个仓里。.tmp/ 已被 .gitignore:28 排除。
+mkdir -p .tmp && git ls-tree -r --name-only HEAD > .tmp/pub.txt
 # 上表每一行都应「不在」pub.txt 里，且在本地存在
 for f in docs/finite-q-bias.md docs/matched-budget-lever.md \
          results/rational_pivot_grid_smooth_B480_q8192_m16.json; do
-  ls "$f" && ! grep -qx "$f" /tmp/pub.txt && echo "local-only: $f"
+  [ -e "$f" ] && ! grep -qx "$f" .tmp/pub.txt && echo "local-only: $f"
 done
 ```
 
-反向核对：**已发布**的文件里被本清单点名的应当只有 §1 那两个。用
-`git grep -l <路径片段> 4df59d0` 可以确认没有任何发布页把上表文件当作可点链接（2026-12-01 起）。
+反向核对：上表文件**没有任何发布页把它们当作可点链接**。两条命令分别针对**当前发布头**（读者
+拿到的那个提交）与引入本文件之前的审计基准；后者留在历史里，用来重现「修之前是什么样」。
 
-## 4. 一句话结论
+```sh
+# 在当前发布头应无输出（只查可能带链接的两页；不扫全树，否则会匹配到本文件自己的示例）
+git grep -n 'finite-q-bias.md)' HEAD -- STATUS.md docs/rational-pivot-certificate.md
+# 在审计基准 4df59d0 上应有一处输出——那正是被修的死链，可当作检出方法
+git grep -n 'finite-q-bias.md)' 4df59d0 -- STATUS.md docs/rational-pivot-certificate.md
+```
+
+实测：`4df59d0` 下 `STATUS.md:82` 与 `docs/rational-pivot-certificate.md:88` 命中共两行；`HEAD` 下为空。
+
+## 4. 这些本地文件靠什么活下来
+
+**结论先说：** 上表 §2.1–§2.3 的文件，2026-12-01 之前只有一份拷贝——就在本机工作副本里。
+没有 stash、没有备份、没有第二份（全工作区 `find` 只命中它自己）。`.gitignore` 不跟踪它们，
+所以 `git gc`、误删、换机器，任何一个都会把它们一起带走。
+
+现在有一个不在 `master` 上的 ref **`local-evidence`**，里面是这 19 个文件的副本（184 KB）
+外加 `MANIFEST.md` 与 `SHA256SUMS`：
+
+```sh
+# 拿回来（只读）。逐行拷贝：先在任意克隆/空仓里检出该 ref，再归档
+git fetch origin local-evidence
+mkdir -p /somewhere
+git archive FETCH_HEAD evidence | tar -x -C /somewhere
+git show FETCH_HEAD:SHA256SUMS > /somewhere/SHA256SUMS
+cd /somewhere/evidence && sha256sum -c ../SHA256SUMS    # 19/19 OK 才算拿对了
+```
+
+**为什么不直接进 `master`：** 进了就是把结项时才明确排除的证据面重新带回发布件，与本轮
+的处置自相矛盾；所以它在另一个 ref 里，读者拿到的发布件不受影响。**它不改变任何证据等级**——
+「仅本地」指的是没随发布件分发，不是可信度更高。完整步骤与生成方式见该 ref 的 `MANIFEST.md`。
+
+**没进去的：** spool 打包件、`export-*` 导出目录、`t630_exec_feasibility/venv/`。这三类
+在 §2.4 已写明是副产物或一次性环境，不是证据；放弃它们的可恢复性是有意的。
+
+## 5. 一句话结论
 
 承载证据的本地文件**共四组、约 114 KB**（§2.1–§2.3，以 `du -cb` 实测 114,149 字节），外加过程目录与导出件；
 其中**能被读者复验的部分已全部进树**，其余在此明写为「仅本地、不属交付」。
