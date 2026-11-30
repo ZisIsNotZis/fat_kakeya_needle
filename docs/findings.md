@@ -284,6 +284,13 @@ the headings that survived are the ones traced to a body above.
   `STATUS.md:42` says conclusion 1's heading "写作「可外推」". Since `1d9efcb` it does not. The
   paragraph's substance (four-point intercept, not a plateau; the archived construction cannot
   validate it) survives rechecking, but that clause now describes a tree that no longer exists.
+- **Resolved 2026-12-01 (`115e591`).** The two bullets above were closed in one commit, and
+  this census keeps its reading of the tree as it stood: `STATUS.md` §发布边界 line 42 now
+  cites conclusion 1 by what it says since `1d9efcb` instead of the retired wording;
+  `docs/philosophy.md:66` and `:89` keep their verdict text and each now carries a one-bracket
+  pointer to the new §发布边界 declaration 「不追溯改写的判定记录」, which states the evidence
+  status once. The decision the first bullet asked for is that declaration: the history is not
+  rewritten, it is declared, so a reader can settle the sentence where they meet it.
 - **Left as abstract-only headings, deliberately, not retrofitted:** `docs/philosophy.md`
   "七、终局判定：三条全部达成" and its dated verdict records, `research-plan.md:11` "核心瓶颈
   （已证实的结论）", and the "已证" label of `STATUS.md` §发布边界 §1 (whose body does state
