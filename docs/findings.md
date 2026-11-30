@@ -265,6 +265,36 @@ q∞ 为四点拟合截距，非平台值、非渐近定理。票 04 附加：Ke
 
 **Not part of this deliverable:** the disk-spool counting bypass was never committed; verdict, self-check commands and clean-checkout measurements are in [`spool-bypass-evidence.md`](spool-bypass-evidence.md), not restated here.
 
+**Where to read a heading (2026-12-01, #4580).** A dated section heading records what was
+concluded on that date; it is not by itself a claim. Where a heading and the evidence-boundary
+paragraph inside the same section disagree, the body governs — the pattern `STATUS.md`
+§发布边界 already states for `q(B)`. The census below was run with `git grep` on the tree,
+not from memory: every heading asserting 可外推 / 已证 / 严格 / 全部达成 was traced to its body.
+Reproduce with
+`git grep -n '^#' <rev> -- '*.md' ':!.scratch/*'` plus `git grep -n -e 外推 -e 可推广 -e extrapolat <rev> -- '*.md' ':!.scratch/*'`;
+the headings that survived are the ones traced to a body above.
+
+- **Consistent, no change needed:** `budget-quality-scaling.md` conclusion 1 (retitled in
+  `1d9efcb`, "可拟合，但受测范围内没有可外推的斜率") and the four pages that now restate it;
+  `STATUS.md` §发布边界 line 42; `docs/findings.md:145` "严格命题" (a real proof: the
+  pivot-centre Riemann sum converges to `c'(θ)` and a winding-number stability argument yields
+  a strictly positive area bound independent of K and ε, so only the *statement* that fixed-K
+  families fail is proven — not anything about other families); `FINDINGS.md` §二 rows.
+- **Still wrong — one clause, and it is the same defect class as the rest of this slice:**
+  `STATUS.md:42` says conclusion 1's heading "写作「可外推」". Since `1d9efcb` it does not. The
+  paragraph's substance (four-point intercept, not a plateau; the archived construction cannot
+  validate it) survives rechecking, but that clause now describes a tree that no longer exists.
+- **Left as abstract-only headings, deliberately, not retrofitted:** `docs/philosophy.md`
+  "七、终局判定：三条全部达成" and its dated verdict records, `research-plan.md:11` "核心瓶颈
+  （已证实的结论）", and the "已证" label of `STATUS.md` §发布边界 §1 (whose body does state
+  each limit). These are dated verdict records whose bodies carry the limits; rewriting them is
+  a decision about the research history, not a documentation repair.
+- **Open, same framing as the retracted 0.04% claim:** `docs/philosophy.md:66` and `:89` still
+  read that `q∞ = 0.3442` 与存档最优 0.344088 吻合. That is the claim withdrawn in `e58a473`
+  from four pages. It was not rewritten here because `philosophy.md` is the goal-history file
+  `AGENTS.md` points at for historical commitments; it needs an explicit decision, not a
+  silent edit.
+
 ## 2026-11-12 10:00：有限长交叠下界与方法封口
 
 把上一阶段无限条带交叠上界改为有限长矩形的**精确最大交叠**。Brunn–Minkowski证明任意平移不增加相对中心重合的交叠；角平分坐标在第一象限仅需两条线约束，从而给分段精确公式、全角度积分J及对全体自由连续半转运动的下界：
