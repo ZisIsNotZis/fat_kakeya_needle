@@ -234,6 +234,33 @@ q∞ 为经验外推非渐近定理。票 04 附加：Keich 转场插入 40/40 �
 原始Θ命题的文献前提与连续运动桥接见 `docs/continuous-motion-bridge.md`，不由有限扫描推出。本轮尝试重新获取其Keich PDF遇HTTP403，未声称完成新的原文核验；保留原审查记录与PDF散列。当前有限ε下界和新数值证书的证明均不依赖再次下载该PDF。
 
 
+<a id="release-boundary" name="release-boundary"></a>
+
+## Release boundary (2026-12-01, #4540)
+
+> Text only: no reading, interval, evidence tier or certificate JSON changed. Normative wording is the
+> [release boundary section in `STATUS.md`](../STATUS.md#发布边界); this section is its English counterpart and states the same judgments.
+
+**Proven, quotable without qualification** (each points to its proof or receipt in the tree):
+
+- Asymptotic order: for unrestricted continuous motion (angle may backtrack, centre may travel), `f(ε) = Θ(1/log(1/ε))`. → [`continuous-motion-bridge.md`](continuous-motion-bridge.md).
+- Finite-width bracket `3141592653589/13596634733098 ≤ f(1/200) ≤ 3006787/8388608` (`[0.23105663, 0.35843695]` outward). Left side: all motions, [`finite-rectangle-overlap.md`](finite-rectangle-overlap.md) §1–§6 + [`results/finite_rectangle_lower_bounds_20261112.json`](../results/finite_rectangle_lower_bounds_20261112.json) (`"1/200"` entry) + independent review [`finite-rectangle-overlap-review-2026-11-12.md`](finite-rectangle-overlap-review-2026-11-12.md). Right side: one specified motion, [`results/rational_pivot_grid_smooth_B480_q4096_m16.json`](../results/rational_pivot_grid_smooth_B480_q4096_m16.json) + [`certificate-review-2026-11-12.md` §5.1](certificate-review-2026-11-12.md#51-新证书独立数值重算). **It does not prove optimality.**
+- A certificate covers exactly one motion: `rational_pivot_certificate.py` certifies the motion of one seed in one JSON file; no optimality, no asymptotic scale. → first line of [`rational-pivot-certificate.md`](rational-pivot-certificate.md).
+- Fixed-K pivot families cannot go to zero area: each uniform pivot segment sweeps at least `π/(8K)`; **this family only**. → "严格命题" section of [`findings.md`](findings.md), row 32 of [`FINDINGS.md`](../FINDINGS.md).
+- `q(B) = q∞ + c/B` holds only for the smooth family over `B ∈ {60,120,240,480}` s and three seeds; `q∞ = 0.3442` is a fitted intercept, **not a plateau**. → conclusion 1 and "证据边界" of [`budget-quality-scaling.md`](budget-quality-scaling.md).
+
+**Computed, not a theorem:**
+
+- Best floating candidate at ε = 0.002: `0.310335–0.310376` (K=256, 73+73 controls, `n_sub=160`). `0.310335` is **not a certificate and not a proven minimum**; the geometry is floating-point and the basin is inherited. → [`results/coarse_refine_0002_K256_dense.json`](../results/coarse_refine_0002_K256_dense.json). The exact certificate for the same ε stops at `q=2048` (`673359/2097152 ≈ 0.321083`); q→∞ is not a certification of `0.310335`.
+
+**Not obtained — and which kind:**
+
+- **Finer asymptotic (precision):** the constant and the sub-leading term of the Θ order are unknown; `q∞` is a four-point extrapolation and `f(ε)·ln(1/ε)` still falls over the measured ε. → [`budget-quality-scaling.md`](budget-quality-scaling.md) "证据边界".
+- **`m=256 / q=16612` (executed? no):** that point has no certificate and nothing signed depends on it. → [`spool-bypass-evidence.md`](spool-bypass-evidence.md) §1 item 2.
+- **Cross-family extrapolation (extrapolated? no):** the four measured families differ by 6.1% at B=480 (above the 3% non-convergence signal) and the fixed-K obstruction blocks carrying one family's curve to infinite K. → [`budget-quality-scaling.md`](budget-quality-scaling.md) conclusions 2–3.
+
+**Not part of this deliverable:** the disk-spool counting bypass was never committed; verdict, self-check commands and clean-checkout measurements are in [`spool-bypass-evidence.md`](spool-bypass-evidence.md), not restated here.
+
 ## 2026-11-12 10:00：有限长交叠下界与方法封口
 
 把上一阶段无限条带交叠上界改为有限长矩形的**精确最大交叠**。Brunn–Minkowski证明任意平移不增加相对中心重合的交叠；角平分坐标在第一象限仅需两条线约束，从而给分段精确公式、全角度积分J及对全体自由连续半转运动的下界：

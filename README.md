@@ -14,6 +14,7 @@ As ε→0, a needle can turn around in an arbitrarily small area. The hard quest
 
 ## At a glance
 
+- **Release boundary:** what may be quoted as proven, what is only numerical, and what is explicitly not claimed is fixed in [`STATUS.md` §发布边界](STATUS.md#发布边界) (English counterpart: [`docs/findings.md` §Release boundary](docs/findings.md#release-boundary)). One correction to reading: the `Θ(1/log(1/ε))` order **is** proven for unrestricted continuous motion; what is missing is a finer asymptotic (constant or sub-leading term). The `0.310335–0.310376` candidate is **not** a certificate and **not** a proven minimum, and the `q∞ = 0.3442` of `q(B) = q∞ + c/B` is a four-point fitted intercept, **not** a plateau value.
 - **Best floating candidate at ε = 0.002:** `0.310335–0.310376` for a K=256 smooth pivot+slide motion (`n_sub=160`). This is a numerical candidate, **not** a certificate or a proven minimum.
 - **Certified upper bounds for specified continuous motions:** ε = .05 → `4489/8192 ≈ 0.547974`; ε = .002 → `673359/2097152 ≈ 0.321083`; ε = .005 grid winner → `3006787/8388608 ≈ 0.3584369421` (2026-11-12: finer certified rotation enclosure, same motion).
 - **Finite-width rigorous bracket:** `0.23105663 ≤ f(0.005) ≤ 0.35843695` (outward-rounded). The lower bound applies to all admissible half-turn motions; the upper bound certifies one motion, not optimality. See the [finite-rectangle overlap proof](docs/finite-rectangle-overlap.md).
