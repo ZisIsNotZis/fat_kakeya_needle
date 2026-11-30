@@ -74,7 +74,8 @@ q=4096 经 `--verify` 独立复算逐位一致。这是当前正式 budget 网�
 
 精确值以分数与 JSON 为准；同 q4096、同运动上界收紧 **6.1275%**。注意没有证明真实扫掠比旧运动减少：运动完全相同，降低的是安全外包开销。q1024 行的受控变化也支持不能把旧差距全称为空间网格误差的诊断。原 v1 外包面积严格下界 `99201/262144 ≈ .3784217834` 来自独立内单元计数；其大于新的整个运动严格上界，进一步严格分离了“旧外包”与“实际运动”。它不是 f(ε) 或扫掠面积下界。
 
-最小复验命令（只需 Python 标准库）：
+最小复验命令（只需 Python 标准库；这三条已在干净检出里实测通过，读数与耗时见
+[docs/spool-bypass-evidence.md](spool-bypass-evidence.md) §3；Linux 上把 `python` 写作 `python3`）：
 
 ```sh
 python rational_pivot_certificate.py results/cert_source_grid_smooth_B480.json --seed 0 --q 4096 --subdivisions 16 --verify results/rational_pivot_grid_smooth_B480_q4096_m16.json
@@ -87,15 +88,19 @@ Windows / Python 3.14.10，本次生成最紧证书墙钟约 106.22 秒，完整
 ## 可选磁盘外排计数候选（Linux）
 
 > **2026-11-26 归属判定（#3240）：本节是实验性旁路，不属于本交付可声称的能力。**
-> `certificate_spool.py` 从未进入任何一次提交（`git log --all -- certificate_spool.py` 为空），干净检出里本节那条命令以
-> `unrecognized arguments` 退出 2，且它只在 Linux ext4/xfs 上可用，故不可复现；它不改变任何
-> 证书读数，也没有已签结果或跟踪测试依赖它。证据与可运行的打包实测见
-> `.scratch/3240-spool-attribution/RESULT.md`。
+> `certificate_spool.py` 从未进入任何一次提交（`git log --all -- certificate_spool.py` 为空），
+> 提交里的 CLI 也没有 `--spool-dir` / `--spool-budget`（`python3 rational_pivot_certificate.py --help`
+> 只列出 `--seed --q --subdivisions --verify`）。所以**本节那条命令从本仓库检出直接执行必然失败**，
+> 以 `unrecognized arguments` 退出 2；且它只在 Linux ext4/xfs 上可用，故不可复现。它不改变任何
+> 证书读数，也没有已签结果或跟踪测试依赖它。
+> 复核命令、干净检出实测与已知缺口见 [docs/spool-bypass-evidence.md](spool-bypass-evidence.md)；
+> 原始日志留在本机未发布的 `.scratch/3240-spool-attribution/`。
 
 默认仍用原内存计数器。只有同时传入 `--spool-dir`（已有目录）与
 `--spool-budget`（正整数字节）才启用外排。候选沿用原多边形、镜像和闭格区间，
 在初始批次和归并中合并同一行相交或相邻的整数闭区间；证书字段、分数和验证规则不变。
-例（将路径替换为本机已有的磁盘目录）：
+例（当时的工作副本调用形态，**保留以备复查，不可从本仓库检出执行**；
+将路径替换为本机已有的磁盘目录）：
 
 ```sh
 python3 rational_pivot_certificate.py results/cert_source_grid_smooth_B480.json \
