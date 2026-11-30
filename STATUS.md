@@ -33,13 +33,15 @@
 
 本节是交付验收的定义：哪些句子可以引用、哪些只能当数值、哪些明确没有做、哪些根本不在本交付里。
 
+**不追溯改写的判定记录。** `docs/philosophy.md` 的 2026-09-29/09-30 终局判定（§六、§七）是目标史的判定记录，**不追溯改写**：其中 `:66`、`:89` 仍以「达成」形式写着 `q∞=0.3442` 与存档最优 `0.344088` 相符。在此声明其证据地位——该相符是同一受测配置内的数值接近，另一套存档构造的控制量为 10+10（正式网格 6+6）、发现与继承关系未定，**不能互相验证**；可引用的判据只有 §1 那条 `q∞`。那两处也保留「项目进入维护态」的 09-30 说法，其执行状态已被 `docs/philosophy.md` §八（2026-11-12 恢复研究）与本节取代。历史文本保留原样，只在此声明。
+
 **1. 已证（可无条件引用，每句都指向树内的证明或回执）**
 
 - **渐近阶。** 对不受限的连续自由运动（允许角度回摆、中心随 ε 远行），`f(ε) = Θ(1/log(1/ε))` 当 ε→0。上界用 Keich 1999 Lemma 1 的紧集加自由转场桥接，下界用方向矩形重叠 + Cauchy–Schwarz。→ [`docs/continuous-motion-bridge.md`](docs/continuous-motion-bridge.md)。
 - **有限宽度区间。** `3141592653589/13596634733098 ≤ f(1/200) ≤ 3006787/8388608`，向外显示 `[0.23105663, 0.35843695]`。左端不依赖任何运动族或优化器；右端是一条具体运动的严格外包。**区间不证明最优。** 左端见 [`docs/finite-rectangle-overlap.md`](docs/finite-rectangle-overlap.md) §1–§6 与 [`results/finite_rectangle_lower_bounds_20261112.json`](results/finite_rectangle_lower_bounds_20261112.json)（`eps` 为 `"1/200"` 的项），独立审查 [`docs/finite-rectangle-overlap-review-2026-11-12.md`](docs/finite-rectangle-overlap-review-2026-11-12.md)；右端见 [`results/rational_pivot_grid_smooth_B480_q4096_m16.json`](results/rational_pivot_grid_smooth_B480_q4096_m16.json)（`N=6013574`）与 [`docs/certificate-review-2026-11-12.md` §5.1](docs/certificate-review-2026-11-12.md#51-新证书独立数值重算)；干净检出里 `--q 4096 --subdivisions 16 --verify` 输出 `verified N=6013574, upper=3006787/8388608`，见 [`docs/spool-bypass-evidence.md` §3](docs/spool-bypass-evidence.md)。
 - **证书只认证一条运动，不认证最优。** [`rational_pivot_certificate.py`](rational_pivot_certificate.py) 只对指定 JSON 中某一 seed 定义的连续运动给出严格上界；不证明最优性、不证明任何渐近标度。→ [`docs/rational-pivot-certificate.md`](docs/rational-pivot-certificate.md) 开篇。
 - **固定 K 枢转族的正面积障碍。** 每个等角枢转段至少扫出 `π/(8K)`，该族真实扫掠面积不随 ε→0 趋零；K 至少须随 `log(1/ε)` 增长（必要非充分）。**只限这个族。** → [`docs/findings.md`](docs/findings.md) 的「2026-09-28 证据审查：构造与证书边界」一节首条（`Δ(1+f_i²)/4 ≥ π/(8K)`）。
-- **`q(B) = q∞ + c/B` 只是受测范围内的经验模型，`q∞` 不是平台值。** 拟合只覆盖 smooth 族 `B = 60/120/240/480` 核秒、3 个种子的四点曲线。该节结论 1 的标题写作「可外推」，但同一节「证据边界」把它限定为「`q∞` 是经验外推，不是渐近定理」——**以后者为准**：`q∞` 是一个四点的拟合截距，不是任何运动的极限面积，也不是无限算力的平台。存档构造的数值范围 `[0.344088, 0.344669]` 只是与此接近，且其控制量布局（10+10）与正式 B480 源（6+6）不同、发现成本与继承关系未知，因此不能独立验证拟合值。→ [`docs/budget-quality-scaling.md`](docs/budget-quality-scaling.md) 的「证据边界」第一条；[`results/incumbent_provenance_audit_20261112.json`](results/incumbent_provenance_audit_20261112.json)（`same_motion: false`）。
+- **`q(B) = q∞ + c/B` 只是受测范围内的经验模型，`q∞` 不是平台值。** 拟合只覆盖 smooth 族 `B = 60/120/240/480` 核秒、3 个种子的四点曲线。该节结论 1 的标题（`1d9efcb` 起）写的是「可拟合，但受测范围内没有可外推的斜率」，同节「证据边界」又说 `q∞` 是所选 seed 的经验拟合值、不是平台值、也不是渐近定理——**以这两者为准**：`q∞` 是一个四点的拟合截距，不是任何运动的极限面积，也不是无限算力的平台。存档构造的数值范围 `[0.344088, 0.344669]` 只是与此接近，且其控制量布局（10+10）与正式 B480 源（6+6）不同、发现成本与继承关系未知，因此不能独立验证拟合值。→ [`docs/budget-quality-scaling.md`](docs/budget-quality-scaling.md) 的「证据边界」第一条；[`results/incumbent_provenance_audit_20261112.json`](results/incumbent_provenance_audit_20261112.json)（`same_motion: false`）。
 
 **2. 已算但非定理（只能当数值候选，不得引为证书或下界）**
 
