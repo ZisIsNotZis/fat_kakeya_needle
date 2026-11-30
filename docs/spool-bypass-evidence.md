@@ -99,6 +99,35 @@ seed 0）；内存路径与 spool 默认参数、以及极限参数（1 记录/2
 3. **`q` 校验退出码不一致**：提交里的 CLI 抛 `ValueError`（traceback，rc=1）；带 spool 参数的
    工作副本走 `parser.error`（rc=2）。两者都拒绝，但门禁退出码不统一。
 
+### 4.1 触发条件（一句话，以及今天为何不修）
+
+**触发条件：发布面上新增或改动的任何一句话，只要能被读成「spool 旁路可以跑」，就必须先把上面三条
+补完——判据是发布面（本仓 `docs/*.md` 与根 `README.md` / `README.zh-CN.md` / `FINDINGS.md` /
+`STATUS.md`；`.scratch/` 与 `results/` 不在其内）里出现一处指向 spool 的肯定句。**
+
+今天是否满足：**否**。在 `f4c402f` 上逐文件点数（发布面内命中 spool 的文件只有四个：
+`STATUS.md` 4 处、`docs/findings.md` 2 处、`docs/rational-pivot-certificate.md` 8 处、本文件 27 处——最后这个数
+包含本节自己的那段话，所以它随本节增长而增长，不是判据的一部分），
+每一处要么是「不属于本交付 / 未进入任何一次提交 / 干净检出必然失败 / 不随仓库发布」，要么是上面
+三条缺口本身、§3 的实测表或本文件的判词。`README.md`、`README.zh-CN.md`、`FINDINGS.md` 里
+**一次也没有出现 spool 这个词**，所以今天没有任何一句可以把旁路读成可用。→ 现在不修。
+
+复核命令（刻意不滤掉否定句：能不能滤掉，正是这句话是否成立的读法本身；一条会滤掉反例的 grep
+不构成判据）：
+
+```sh
+# 发布面里提到 spool 的每一行，逐行读它是肯定句还是否定句。
+# 用 grep -r 而不是 git grep：读者可能只有导出目录，没有 .git。
+grep -rn -i 'spool' --include='*.md' README.md README.zh-CN.md FINDINGS.md STATUS.md docs/
+```
+
+在贴着该提交的干净导出里，这条命令的读数是：`STATUS.md` 4、`docs/findings.md` 2、
+`docs/rational-pivot-certificate.md` 8、本文件（含本节自身）27，合计 41 行；
+根 `README.md` / `README.zh-CN.md` / `FINDINGS.md` 三份各 0。
+
+这条判据只覆盖「是否宣称可用」，不覆盖 §1 的四条归属理由：即使三条缺口全部修好，旁路仍然
+不在版本内、要 Linux `ext4`/`xfs`、也不改变任何读数，所以修缺口本身不会让它变成可声称的能力。
+
 ## 5. 旁路的留存形态（不进版本）
 
 - `certificate_spool.py` 仍以未跟踪文件形式留在工作副本：
