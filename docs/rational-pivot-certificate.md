@@ -83,3 +83,32 @@ python certificate_review/independent_certificate_checks.py
 ```
 
 Windows / Python 3.14.10，本次生成最紧证书墙钟约 106.22 秒，完整控制网格约 353.6 秒；此为认证耗时，不是源运动发现成本，不能混入原协议 A 的搜索预算比较。测试现有 13 项通过，另有独立有限反例搜索与数学审查。最紧证书已由独立审查者完整 `--verify` 通过（135.99 秒）；根 Manager 亦独立完整复算通过。审查报告已作最终验收。
+
+## 可选磁盘外排计数候选（Linux）
+
+> **2026-11-26 归属判定（#3240）：本节是实验性旁路，不属于本交付可声称的能力。**
+> `certificate_spool.py` 从未进入版本（HEAD `28cec3a` 无此文件），干净检出里本节那条命令以
+> `unrecognized arguments` 退出 2，且它只在 Linux ext4/xfs 上可用，故不可复现；它不改变任何
+> 证书读数，也没有已签结果或跟踪测试依赖它。证据与可运行的打包实测见
+> `.scratch/3240-spool-attribution/RESULT.md`。
+
+默认仍用原内存计数器。只有同时传入 `--spool-dir`（已有目录）与
+`--spool-budget`（正整数字节）才启用外排。候选沿用原多边形、镜像和闭格区间，
+在初始批次和归并中合并同一行相交或相邻的整数闭区间；证书字段、分数和验证规则不变。
+例（将路径替换为本机已有的磁盘目录）：
+
+```sh
+python3 rational_pivot_certificate.py results/cert_source_grid_smooth_B480.json \
+  --seed 0 --q 1024 --subdivisions 8 \
+  --spool-dir /path/to/existing/disk-directory --spool-budget 67108864 \
+  --verify results/rational_pivot_grid_smooth_B480_q1024_m8.json
+```
+
+候选从打开的目录文件描述符识别实际挂载，只允许 ext4/xfs；无法识别、tmpfs
+及其他未列入类型均拒绝，不回退。准入要求可用空间至少为预算加 64 MiB，
+不等于独占盘空间。写时按存活文件逻辑长度限制预算；每次输出刷盘后、删除输入前
+还按 `st_blocks × 512` 检查已分配空间，计入共存 runs、校验文件和私有目录。
+分配检查超限不会给出计数，但不是阻止瞬时分配越线的文件系统配额，也不包含
+文件系统日志和全局元数据。运行失败不自动回退；进程正常退出或异常展开时清理临时目录，
+强制杀进程不保证清理。成功时资源数据单独发往 stderr：实分配峰值、逻辑字节峰值、
+进程峰值 RSS（Linux `VmHWM`）和计数阶段耗时，不写入证书。
