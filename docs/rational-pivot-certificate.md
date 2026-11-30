@@ -87,7 +87,7 @@ Windows / Python 3.14.10，本次生成最紧证书墙钟约 106.22 秒，完整
 ## 可选磁盘外排计数候选（Linux）
 
 > **2026-11-26 归属判定（#3240）：本节是实验性旁路，不属于本交付可声称的能力。**
-> `certificate_spool.py` 从未进入版本（HEAD `28cec3a` 无此文件），干净检出里本节那条命令以
+> `certificate_spool.py` 从未进入任何一次提交（`git log --all -- certificate_spool.py` 为空），干净检出里本节那条命令以
 > `unrecognized arguments` 退出 2，且它只在 Linux ext4/xfs 上可用，故不可复现；它不改变任何
 > 证书读数，也没有已签结果或跟踪测试依赖它。证据与可运行的打包实测见
 > `.scratch/3240-spool-attribution/RESULT.md`。
