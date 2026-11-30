@@ -9,7 +9,7 @@ from pathlib import Path
 
 from rational_pivot_certificate import (
     D, cell_intervals, certificate, count_cells, full_parameters, hull,
-    pi_interval, polygons, series_interval, source_record, trig_grid,
+    pi_interval, polygons, series_interval, source_record, stored_certificate, trig_grid,
 )
 
 
@@ -218,6 +218,57 @@ class RationalPivotTests(unittest.TestCase):
             for bad in (2, 4.0, True):
                 saved.write_text(json.dumps({**result, 'subdivisions': bad}))
                 self.assertNotEqual(subprocess.run(command, capture_output=True, timeout=15).returncode, 0)
+
+    def test_verify_input_is_checked_before_counting(self):
+        # Counting is the expensive part (minutes at published parameters).  Every
+        # comparison failure is a property of two small JSON files, so the CLI must
+        # settle them first and name the offending file.  These arms would otherwise
+        # burn the full count before raising.
+        with tempfile.TemporaryDirectory() as temp:
+            source, saved = Path(temp)/'source.json', Path(temp)/'certificate.json'
+            source.write_text('[{"seed":0,"K":1,"eps":0.05,"model":"pivot-slide","params":[0,0]}]')
+            result = certificate(source, 0, 8)
+
+            def run(*extra):
+                return subprocess.run(
+                    [sys.executable, 'rational_pivot_certificate.py', str(source),
+                     '--seed', '0', '--q', '8', '--verify', str(saved), *extra],
+                    capture_output=True, text=True, timeout=15)
+
+            # Red arm 1: the input does not exist at all.
+            absent = run()
+            self.assertNotEqual(absent.returncode, 0)
+            self.assertIn('--verify input missing', absent.stderr)
+            self.assertIn(str(saved), absent.stderr)
+            self.assertNotIn('Traceback', absent.stderr)
+
+            # Red arm 1b: the input exists but cannot be parsed as JSON.
+            saved.write_text('{not json')
+            broken = run()
+            self.assertNotEqual(broken.returncode, 0)
+            self.assertIn('--verify input unparseable', broken.stderr)
+            self.assertIn(str(saved), broken.stderr)
+            self.assertNotIn('Traceback', broken.stderr)
+
+            # Red arm 2: the file exists but its q is not the q being asked for.
+            saved.write_text(json.dumps({**result, 'q': 9}))
+            wrong_q = run()
+            self.assertNotEqual(wrong_q.returncode, 0)
+            self.assertIn('has q=9 but the command asks for 8', wrong_q.stderr)
+            self.assertNotIn('Traceback', wrong_q.stderr)
+
+            # Red arm 3: same for both other parameters that select the motion.
+            for key, bad in (('seed', 1), ('input_sha256', '0'*64)):
+                saved.write_text(json.dumps({**result, key: bad}))
+                with self.subTest(key=key):
+                    arm = run()
+                    self.assertNotEqual(arm.returncode, 0)
+                    self.assertNotIn('Traceback', arm.stderr)
+                    self.assertIn('--verify input', arm.stderr)
+
+            # Control arm: a matching certificate still verifies, same exit as before.
+            saved.write_text(json.dumps(result))
+            self.assertEqual(run().returncode, 0)
 
     def test_rejects_unrelated_explicit_model(self):
         record = {'K': 2, 'eps': F(1, 20), 'seed': 0,

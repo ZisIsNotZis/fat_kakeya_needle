@@ -68,6 +68,15 @@ Linux WSL2、`python3 3.14.10`、24 核、约 15 GiB 内存。
 ⇒ 「干净检出自己跑得起来的」正是正文那三条复验命令；**跑不了的**就是那节 spool 命令，
 这是「入口在版本之外」的直接后果，不是随机故障。
 
+**2026-12-01 重测（#4597，`git archive 115e591` 的 432 文件导出）**：上表记录本身保留不动，
+但两处已变。⑴ 单测项数从 13 增到 **23**（`test_finite_rectangle_lower_bound.py` 5、
+`test_direction_overlap_lower_bound.py` 4、`test_rational_pivot_certificate.py` 14），仍 `OK`；
+上面 `--verify` 一行本机重测 65 s（上表 72.89 s 是旧宿主）。⑵ 本表没有记、但页上曾与上述命令
+列在同一块的三条 `--verify` 命令（`q8192_m16`、`q16384_m16`、`q4096_m128`）**在干净检出里不可用**：
+它们的目标证书 JSON 从未进入任何一次提交。改前实测：缺文件时每条先算完整个证书、再抛出
+`FileNotFoundError`，三条合计 **919 s**；改后前置检查在 **46/54 ms** 内点名退出，不进入计算。
+`STATUS.md` 的 `最小复现` 已把这三个点标为「仅本地」并从公开入口移出。
+
 **同输入的等价性**（#3240 实测，同一源 `results/cert_source_grid_smooth_B480.json`，
 SHA-256 `6cc4d700f3774e0c8566534a4b79393cd74d966ec0a3bf7ee4a5ff2d4fb664d1`，
 seed 0）；内存路径与 spool 默认参数、以及极限参数（1 记录/2 路归并）三方 N **全部相等**：

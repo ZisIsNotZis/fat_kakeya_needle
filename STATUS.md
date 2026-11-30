@@ -58,9 +58,12 @@
 
 磁盘外排计数旁路（`certificate_spool.py` 与 `--spool-dir` / `--spool-budget`）从未进入任何一次提交；判词、四条自查命令与干净检出实测见 [`docs/spool-bypass-evidence.md`](docs/spool-bypass-evidence.md)。本节不重写。
 
-**这一节之后，「已交付」指的是：** 干净检出里已实测通过的三项复验（`--verify` 证书回执、13 项单测、独立检查；见上述 spool-bypass-evidence §3 表）、一个 `[0.23105663, 0.35843695]` 有限宽度严格区间、一句无条件的 Θ 阶、一组明确标为数值候选的 ε = 0.002 数字，以及本节列出的三类未得。此外的一切（更细的渐近、`m=256/q=16612`、跨族外推、spool 旁路）都要重新立项、重新取证据。
+**这一节之后，「已交付」指的是：** 干净检出里已实测通过的三项复验（`--verify` 证书回执、23 项单测〔5+4+14〕、独立检查；前两项数量的实测见下节）、一个 `[0.23105663, 0.35843695]` 有限宽度严格区间、一句无条件的 Θ 阶、一组明确标为数值候选的 ε = 0.002 数字，以及本节列出的三类未得。此外的一切（更细的渐近、`m=256/q=16612`、跨族外推、spool 旁路）都要重新立项、重新取证据。
 
 ## 最小复现（Python标准库，当前Windows/Python3.14.10）
+
+**公开可复验的只有下面这四条**：它们的源、证书 JSON 与代码都在树内，
+`git archive` 一个提交就能跑完。
 
 ```sh
 python finite_rectangle_lower_bound.py --eps 0.005
@@ -69,5 +72,15 @@ python -m unittest -v test_finite_rectangle_lower_bound.py test_direction_overla
 python certificate_review/centered_overlap_checks.py
 python certificate_review/log_certificate_checks.py
 ```
+
+（`python finite_rectangle_lower_bound.py` 与前两行必须换成本机的 `python3`；本机无 `python` 别名。）
+
+**仅本地：`(8192,16)`、`(16384,16)`、`(4096,128)` 三个点。** 它们的证书 JSON
+（`results/rational_pivot_grid_smooth_B480_q8192_m16.json`、`…_q16384_m16.json`、
+`…_q4096_m128.json`）**从未进入任何一次提交**，只有本机结果目录里有，因此
+公开检出里这三条 `--verify` 命令无法完成。数值、上界与用法见
+[`docs/finite-q-bias.md`](docs/finite-q-bias.md) 与 [`docs/matched-budget-lever.md`](docs/matched-budget-lever.md)，
+它们不构成发布件，也不影响 §1 的正式区间（正式上界只取 `(4096,16)` 那一条）。
+（2026-12-01 更正：本页此前把它们与上面四行列在同一块里，读者会白算几分钟才发现输入不在。）
 
 `WORKSPACE.md`的Linux路径与sleep/nohup是历史环境；当前使用runtime process/reminder。初轮成果提交fe0b19a；最新阶段在上述证明/审查与本状态中定位，不覆写历史证据。

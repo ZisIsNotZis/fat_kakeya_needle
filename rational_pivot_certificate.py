@@ -275,6 +275,53 @@ def certificate(path, seed, q, subdivisions=1):
     return result
 
 
+def stored_certificate(path, source, seed, q, subdivisions):
+    """Read and check the --verify input before any cell counting.
+
+    Cell counting is the expensive part of this program (minutes at the
+    published parameters).  Every reason a comparison can fail for is a
+    property of two small JSON files, so all of them are settled here, before
+    the first cell is counted.  Each failure names the offending file.
+    """
+    stored_path = Path(path)
+    if not stored_path.is_file():
+        raise SystemExit('--verify input missing: %s (nothing was computed)' % stored_path)
+    try:
+        data = stored_path.read_bytes()
+    except OSError as error:
+        raise SystemExit('--verify input unreadable: %s: %s (nothing was computed)'
+                         % (stored_path, error))
+    try:
+        stored = json.loads(data, object_pairs_hook=unique_object)
+    except ValueError as error:
+        raise SystemExit('--verify input unparseable: %s: %s (nothing was computed)'
+                         % (stored_path, error))
+    if not isinstance(stored, dict):
+        raise SystemExit('--verify input is not a certificate object: %s '
+                         '(nothing was computed)' % stored_path)
+    expected = {'q': q, 'seed': seed}
+    if subdivisions != 1:
+        expected['subdivisions'] = subdivisions
+    elif 'subdivisions' in stored:
+        raise SystemExit('--verify input %s is a subdivided certificate but the command '
+                         'asks for --subdivisions 1 (nothing was computed)' % stored_path)
+    for key, wanted in expected.items():
+        got = stored.get(key)
+        if type(got) is not type(wanted) or got != wanted:
+            raise SystemExit('--verify input %s has %s=%r but the command asks for %r '
+                             '(nothing was computed)' % (stored_path, key, got, wanted))
+    source_path = Path(source)
+    try:
+        source_sha = hashlib.sha256(source_path.read_bytes()).hexdigest()
+    except OSError as error:
+        raise SystemExit('source unreadable: %s: %s (nothing was computed)'
+                         % (source_path, error))
+    if stored.get('input_sha256') != source_sha:
+        raise SystemExit('--verify input %s was made from a different source than %s '
+                         '(nothing was computed)' % (stored_path, source_path))
+    return stored
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source')
@@ -284,10 +331,12 @@ def main():
                         help='certified angular subdivisions per original pivot')
     parser.add_argument('--verify', help='recompute and compare a certificate JSON')
     args = parser.parse_args()
+    stored = None
+    if args.verify:
+        stored = stored_certificate(args.verify, args.source, args.seed,
+                                    args.q, args.subdivisions)
     result = certificate(args.source, args.seed, args.q, args.subdivisions)
     if args.verify:
-        stored = json.loads(Path(args.verify).read_text(),
-                            object_pairs_hook=unique_object)
         if (stored != result or set(stored) != set(result)
                 or any(type(stored[key]) is not type(result[key]) for key in result)):
             raise SystemExit('certificate mismatch')
