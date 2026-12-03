@@ -1,0 +1,24 @@
+{
+  "cpu_A": 178.96841263,
+  "cpu_B": 114.60130086,
+  "cpu_process": 204.03241457,
+  "seed3_shared_cpu": 89.53729892,
+  "seed4_cpu": 89.43111370999999,
+  "rank_areas": [
+    0.35856250735577533,
+    0.3566343451189843,
+    0.358433214848657,
+    0.35837121422777457
+  ],
+  "seed4_area": 0.35652550989003473,
+  "rank1_exact": true,
+  "status_seed3": "complete",
+  "status_seed4": "complete",
+  "decision": "\u8be5\u9884\u7b97\u6863\u65e0\u6cd5\u5206\u8fa8",
+  "area_A": 0.35652550989003473,
+  "area_B": 0.3566343451189843,
+  "delta_A_minus_B": -0.00010883522894955533,
+  "tie_half_width": 0.0005897368898005739,
+  "B_winning_rank": 2,
+  "A_winning_seed": 4
+}

@@ -1,0 +1,1759 @@
+{
+  "mode": "total_run",
+  "protocol": "A_total_cpu",
+  "family": "smooth",
+  "eps": 0.005,
+  "K": 32,
+  "dimension": 13,
+  "bounds": [
+    [
+      -3.0,
+      3.0
+    ],
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      -0.5,
+      0.5
+    ],
+    [
+      -0.5,
+      0.5
+    ],
+    [
+      -0.5,
+      0.5
+    ],
+    [
+      -0.5,
+      0.5
+    ],
+    [
+      -0.5,
+      0.5
+    ],
+    [
+      -0.5,
+      0.5
+    ]
+  ],
+  "population_evals": 65,
+  "motion": "continuous repaired pivot/linear-pose mirror about final center x",
+  "step_fraction": 0.1,
+  "seed": 3,
+  "requested_total_budget_cpu_s": 240.0,
+  "reserved_validation_cpu_s": 159.0,
+  "search_deadline_cpu_s": 81.0,
+  "de": {
+    "popsize": 5,
+    "workers": 1,
+    "polish": false,
+    "updating": "immediate",
+    "tol": 0,
+    "maxiter": 100000,
+    "rng": "fresh np.random.default_rng(seed) per invocation"
+  },
+  "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+  "cpu_accounting_note": "time.process_time() is cumulative since process start, so total_cpu_s includes imports/startup, the DE search, checkpoint I/O, validation and the final publication write; search_cpu_s is measured from just before differential_evolution, and misc_cpu_s is the remainder.",
+  "selection_note": "selected_params is the best completed coarse candidate whose evaluation finished strictly before search_deadline_cpu_s; an evaluation that crosses the deadline is counted but never eligible.",
+  "score_source_note": "numeric_outer_area is the maximum of the four independent validation areas: a conservative numerical observation, not a rigorous bound.",
+  "environment": {
+    "python": "3.11.18",
+    "scipy": "1.17.1",
+    "numpy": "2.4.6",
+    "pyclipper": "1.4.0",
+    "affinity_core_count": 1,
+    "affinity_status": "single",
+    "affinity_detail": "affinity count=1",
+    "nice": 10,
+    "protocol_a_equivalent": true
+  },
+  "code_sha256": [
+    {
+      "file": "budget_total_integer.py",
+      "sha256": "4b1fc44aecddd731119a7b752e11cf26a7bd7e4c768758dba2a10964c266c86e"
+    },
+    {
+      "file": "budget_search_integer.py",
+      "sha256": "142e10af8256be60ff25c7a7e20175afb1fcada75a66cbaddd387a58a489386c"
+    },
+    {
+      "file": "integer_motion_area.py",
+      "sha256": "b95acd18b525e8ae79bbfae853210ef85dde216f4184294d7571f10923796af8"
+    },
+    {
+      "file": "motion_adapters.py",
+      "sha256": "518b41162febd59b06cf17a8d15c09f7663f0a35e0ced7a381eea4c72518f719"
+    },
+    {
+      "file": "smooth_pivot.py",
+      "sha256": "90d7aa87ebd2dad7f9d1a1706cebe95a23c1e8caf29d9105b04ba0c8e539aee2"
+    },
+    {
+      "file": "hierarchical_pivot.py",
+      "sha256": "e54a361289b36abf1325d82c27965ebe41571f81fd041d78f34854b0d0450ee3"
+    },
+    {
+      "file": "pivot_slide.py",
+      "sha256": "24531dbb1e656b6b4c5c7c7a3c5474b651b53b6a87312a08179e72dea6aa1b8c"
+    },
+    {
+      "file": "v2_numerical_enclosure.py",
+      "sha256": "504d436ffa8ef1cba251994e3d6c07c8c662f0df23c0b5a07915da182973911b"
+    },
+    {
+      "file": "keich_motion.py",
+      "sha256": "86f69951038e5acb98e06eac53e1ab30f25d1c12656203b65c33870168c3b7fa"
+    }
+  ],
+  "excluded_nonoptimized_baselines": [
+    "keich_n4",
+    "keich_n5"
+  ],
+  "aggregate_ranking_authorized": false,
+  "resume_policy": "unsupported; every cell is an independent cold start and never reuses prior results",
+  "external_timeout_note": "Native pyclipper union is not preemptible; run under an external wall timeout (e.g. timeout --kill-after=10s). CPU may overshoot the search deadline by one evaluation; validation always runs to completion even when it exceeds the reserved R_f.",
+  "sigkill_note": "If status is still 'running' the process was SIGKILLed before publishing a terminal state; such a record is never ranked, scored, resumed or aggregated.",
+  "status": "complete",
+  "search_started": true,
+  "calls": 8625,
+  "valid_calls": 8625,
+  "failed_calls": [],
+  "failed_count": 0,
+  "failed_log_dropped": 0,
+  "eval_log": [
+    {
+      "call": 8498,
+      "cpu_s": 79.76517223,
+      "status": "ok",
+      "area": 0.39430845743823173,
+      "objective_value": 0.39430845743823173,
+      "min_area_so_far": 0.38282700080494697
+    },
+    {
+      "call": 8499,
+      "cpu_s": 79.777171331,
+      "status": "ok",
+      "area": 0.3979927230030088,
+      "objective_value": 0.3979927230030088,
+      "min_area_so_far": 0.38282700080494697
+    },
+    {
+      "call": 8500,
+      "cpu_s": 79.785171982,
+      "status": "ok",
+      "area": 0.48939686959554424,
+      "objective_value": 0.48939686959554424,
+      "min_area_so_far": 0.38282700080494697
+    },
+    {
+      "call": 8501,
+      "cpu_s": 79.794456608,
+      "status": "ok",
+      "area": 0.38797945812501716,
+      "objective_value": 0.38797945812501716,
+      "min_area_so_far": 0.38282700080494697
+    },
+    {
+      "call": 8502,
+      "cpu_s": 79.80645312,
+      "status": "ok",
+      "area": 0.38960223913618386,
+      "objective_value": 0.38960223913618386,
+      "min_area_so_far": 0.38282700080494697
+    },
+    {
+      "call": 8503,
+      "cpu_s": 79.814455654,
+      "status": "ok",
+      "area": 0.39717295164017885,
+      "objective_value": 0.39717295164017885,
+      "min_area_so_far": 0.38282700080494697
+    },
+    {
+      "call": 8504,
+      "cpu_s": 79.826453309,
+      "status": "ok",
+      "area": 0.38575291652257376,
+      "objective_value": 0.38575291652257376,
+      "min_area_so_far": 0.38282700080494697
+    },
+    {
+      "call": 8505,
+      "cpu_s": 79.8344536,
+      "status": "ok",
+      "area": 0.39287605235735673,
+      "objective_value": 0.39287605235735673,
+      "min_area_so_far": 0.38282700080494697
+    },
+    {
+      "call": 8506,
+      "cpu_s": 79.844562295,
+      "status": "ok",
+      "area": 0.42222487627610733,
+      "objective_value": 0.42222487627610733,
+      "min_area_so_far": 0.38282700080494697
+    },
+    {
+      "call": 8507,
+      "cpu_s": 79.852562158,
+      "status": "ok",
+      "area": 0.409091933425417,
+      "objective_value": 0.409091933425417,
+      "min_area_so_far": 0.38282700080494697
+    },
+    {
+      "call": 8508,
+      "cpu_s": 79.864562028,
+      "status": "ok",
+      "area": 0.3827312914979825,
+      "objective_value": 0.3827312914979825,
+      "min_area_so_far": 0.3827312914979825
+    },
+    {
+      "call": 8509,
+      "cpu_s": 79.874661261,
+      "status": "ok",
+      "area": 0.40583835415605957,
+      "objective_value": 0.40583835415605957,
+      "min_area_so_far": 0.3827312914979825
+    },
+    {
+      "call": 8510,
+      "cpu_s": 79.882664327,
+      "status": "ok",
+      "area": 0.39557695874504323,
+      "objective_value": 0.39557695874504323,
+      "min_area_so_far": 0.3827312914979825
+    },
+    {
+      "call": 8511,
+      "cpu_s": 79.892824375,
+      "status": "ok",
+      "area": 0.3848106350888897,
+      "objective_value": 0.3848106350888897,
+      "min_area_so_far": 0.3827312914979825
+    },
+    {
+      "call": 8512,
+      "cpu_s": 79.900823882,
+      "status": "ok",
+      "area": 0.3871040028222867,
+      "objective_value": 0.3871040028222867,
+      "min_area_so_far": 0.3827312914979825
+    },
+    {
+      "call": 8513,
+      "cpu_s": 79.908823683,
+      "status": "ok",
+      "area": 0.3870938834196087,
+      "objective_value": 0.3870938834196087,
+      "min_area_so_far": 0.3827312914979825
+    },
+    {
+      "call": 8514,
+      "cpu_s": 79.92084476,
+      "status": "ok",
+      "area": 0.3856096911064021,
+      "objective_value": 0.3856096911064021,
+      "min_area_so_far": 0.3827312914979825
+    },
+    {
+      "call": 8515,
+      "cpu_s": 79.928823656,
+      "status": "ok",
+      "area": 0.39249228996800384,
+      "objective_value": 0.39249228996800384,
+      "min_area_so_far": 0.3827312914979825
+    },
+    {
+      "call": 8516,
+      "cpu_s": 79.938102501,
+      "status": "ok",
+      "area": 0.3844377600071247,
+      "objective_value": 0.3844377600071247,
+      "min_area_so_far": 0.3827312914979825
+    },
+    {
+      "call": 8517,
+      "cpu_s": 79.950098782,
+      "status": "ok",
+      "area": 0.38855312433121836,
+      "objective_value": 0.38855312433121836,
+      "min_area_so_far": 0.3827312914979825
+    },
+    {
+      "call": 8518,
+      "cpu_s": 79.958085176,
+      "status": "ok",
+      "area": 0.3948927399124071,
+      "objective_value": 0.3948927399124071,
+      "min_area_so_far": 0.3827312914979825
+    },
+    {
+      "call": 8519,
+      "cpu_s": 79.966089886,
+      "status": "ok",
+      "area": 0.3872766879175708,
+      "objective_value": 0.3872766879175708,
+      "min_area_so_far": 0.3827312914979825
+    },
+    {
+      "call": 8520,
+      "cpu_s": 79.978084504,
+      "status": "ok",
+      "area": 0.38950912451610425,
+      "objective_value": 0.38950912451610425,
+      "min_area_so_far": 0.3827312914979825
+    },
+    {
+      "call": 8521,
+      "cpu_s": 79.987862799,
+      "status": "ok",
+      "area": 0.3844937751053642,
+      "objective_value": 0.3844937751053642,
+      "min_area_so_far": 0.3827312914979825
+    },
+    {
+      "call": 8522,
+      "cpu_s": 79.995857224,
+      "status": "ok",
+      "area": 0.3896066624841681,
+      "objective_value": 0.3896066624841681,
+      "min_area_so_far": 0.3827312914979825
+    },
+    {
+      "call": 8523,
+      "cpu_s": 80.003856162,
+      "status": "ok",
+      "area": 0.38393718536051563,
+      "objective_value": 0.38393718536051563,
+      "min_area_so_far": 0.3827312914979825
+    },
+    {
+      "call": 8524,
+      "cpu_s": 80.011855057,
+      "status": "ok",
+      "area": 0.4016265749872001,
+      "objective_value": 0.4016265749872001,
+      "min_area_so_far": 0.3827312914979825
+    },
+    {
+      "call": 8525,
+      "cpu_s": 80.023855588,
+      "status": "ok",
+      "area": 0.4507158357227554,
+      "objective_value": 0.4507158357227554,
+      "min_area_so_far": 0.3827312914979825
+    },
+    {
+      "call": 8526,
+      "cpu_s": 80.033588659,
+      "status": "ok",
+      "area": 0.38292049209783025,
+      "objective_value": 0.38292049209783025,
+      "min_area_so_far": 0.3827312914979825
+    },
+    {
+      "call": 8527,
+      "cpu_s": 80.041588507,
+      "status": "ok",
+      "area": 0.38215270456219047,
+      "objective_value": 0.38215270456219047,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8528,
+      "cpu_s": 80.054970285,
+      "status": "ok",
+      "area": 0.39677154369417483,
+      "objective_value": 0.39677154369417483,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8529,
+      "cpu_s": 80.062970374,
+      "status": "ok",
+      "area": 0.3833304113140143,
+      "objective_value": 0.3833304113140143,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8530,
+      "cpu_s": 80.074969947,
+      "status": "ok",
+      "area": 0.3879254240952195,
+      "objective_value": 0.3879254240952195,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8531,
+      "cpu_s": 80.085265481,
+      "status": "ok",
+      "area": 0.3984006458347916,
+      "objective_value": 0.3984006458347916,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8532,
+      "cpu_s": 80.093266646,
+      "status": "ok",
+      "area": 0.40002174303784993,
+      "objective_value": 0.40002174303784993,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8533,
+      "cpu_s": 80.101265406,
+      "status": "ok",
+      "area": 0.38958391384716823,
+      "objective_value": 0.38958391384716823,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8534,
+      "cpu_s": 80.113265508,
+      "status": "ok",
+      "area": 0.4062424405159673,
+      "objective_value": 0.4062424405159673,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8535,
+      "cpu_s": 80.12126525,
+      "status": "ok",
+      "area": 0.3891956790430183,
+      "objective_value": 0.3891956790430183,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8536,
+      "cpu_s": 80.134382936,
+      "status": "ok",
+      "area": 0.40425361424900935,
+      "objective_value": 0.40425361424900935,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8537,
+      "cpu_s": 80.142381998,
+      "status": "ok",
+      "area": 0.3856988091620948,
+      "objective_value": 0.3856988091620948,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8538,
+      "cpu_s": 80.150381556,
+      "status": "ok",
+      "area": 0.39219916216538286,
+      "objective_value": 0.39219916216538286,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8539,
+      "cpu_s": 80.162381606,
+      "status": "ok",
+      "area": 0.4089161380776254,
+      "objective_value": 0.4089161380776254,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8540,
+      "cpu_s": 80.170381417,
+      "status": "ok",
+      "area": 0.3943811731967946,
+      "objective_value": 0.3943811731967946,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8541,
+      "cpu_s": 80.179588473,
+      "status": "ok",
+      "area": 0.40411632104336337,
+      "objective_value": 0.40411632104336337,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8542,
+      "cpu_s": 80.191593416,
+      "status": "ok",
+      "area": 0.3829938341606057,
+      "objective_value": 0.3829938341606057,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8543,
+      "cpu_s": 80.199578722,
+      "status": "ok",
+      "area": 0.38510729089297174,
+      "objective_value": 0.38510729089297174,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8544,
+      "cpu_s": 80.211578388,
+      "status": "ok",
+      "area": 0.38377614863993786,
+      "objective_value": 0.38377614863993786,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8545,
+      "cpu_s": 80.219578591,
+      "status": "ok",
+      "area": 0.40302710987579154,
+      "objective_value": 0.40302710987579154,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8546,
+      "cpu_s": 80.233147349,
+      "status": "ok",
+      "area": 0.3846359937988784,
+      "objective_value": 0.3846359937988784,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8547,
+      "cpu_s": 80.241147521,
+      "status": "ok",
+      "area": 0.3838432248416227,
+      "objective_value": 0.3838432248416227,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8548,
+      "cpu_s": 80.249147252,
+      "status": "ok",
+      "area": 0.3962413608347365,
+      "objective_value": 0.3962413608347365,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8549,
+      "cpu_s": 80.261147475,
+      "status": "ok",
+      "area": 0.39694245704405967,
+      "objective_value": 0.39694245704405967,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8550,
+      "cpu_s": 80.269147588,
+      "status": "ok",
+      "area": 0.4039654557848793,
+      "objective_value": 0.4039654557848793,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8551,
+      "cpu_s": 80.278917038,
+      "status": "ok",
+      "area": 0.3964511269305384,
+      "objective_value": 0.3964511269305384,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8552,
+      "cpu_s": 80.290912742,
+      "status": "ok",
+      "area": 0.4038594172776199,
+      "objective_value": 0.4038594172776199,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8553,
+      "cpu_s": 80.299065065,
+      "status": "ok",
+      "area": 0.3912269342532757,
+      "objective_value": 0.3912269342532757,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8554,
+      "cpu_s": 80.310902992,
+      "status": "ok",
+      "area": 0.3943819231308532,
+      "objective_value": 0.3943819231308532,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8555,
+      "cpu_s": 80.318903306,
+      "status": "ok",
+      "area": 0.39641107846333123,
+      "objective_value": 0.39641107846333123,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8556,
+      "cpu_s": 80.328562887,
+      "status": "ok",
+      "area": 0.38516450709548145,
+      "objective_value": 0.38516450709548145,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8557,
+      "cpu_s": 80.340559926,
+      "status": "ok",
+      "area": 0.38735792251343065,
+      "objective_value": 0.38735792251343065,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8558,
+      "cpu_s": 80.348556682,
+      "status": "ok",
+      "area": 0.39077831003915253,
+      "objective_value": 0.39077831003915253,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8559,
+      "cpu_s": 80.360562051,
+      "status": "ok",
+      "area": 0.391895648384297,
+      "objective_value": 0.391895648384297,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8560,
+      "cpu_s": 80.368556881,
+      "status": "ok",
+      "area": 0.39231062912472364,
+      "objective_value": 0.39231062912472364,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8561,
+      "cpu_s": 80.379410554,
+      "status": "ok",
+      "area": 0.3860410241183382,
+      "objective_value": 0.3860410241183382,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8562,
+      "cpu_s": 80.387418333,
+      "status": "ok",
+      "area": 0.3968158449788968,
+      "objective_value": 0.3968158449788968,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8563,
+      "cpu_s": 80.395394484,
+      "status": "ok",
+      "area": 0.39818495705454365,
+      "objective_value": 0.39818495705454365,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8564,
+      "cpu_s": 80.403394283,
+      "status": "ok",
+      "area": 0.3954089141789177,
+      "objective_value": 0.3954089141789177,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8565,
+      "cpu_s": 80.415394382,
+      "status": "ok",
+      "area": 0.4126131351872977,
+      "objective_value": 0.4126131351872977,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8566,
+      "cpu_s": 80.425503936,
+      "status": "ok",
+      "area": 0.3875872278637379,
+      "objective_value": 0.3875872278637379,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8567,
+      "cpu_s": 80.441506516,
+      "status": "ok",
+      "area": 0.39296338634251854,
+      "objective_value": 0.39296338634251854,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8568,
+      "cpu_s": 80.4495041,
+      "status": "ok",
+      "area": 0.3864897204794072,
+      "objective_value": 0.3864897204794072,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8569,
+      "cpu_s": 80.45750523,
+      "status": "ok",
+      "area": 0.41379988695443054,
+      "objective_value": 0.41379988695443054,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8570,
+      "cpu_s": 80.469503792,
+      "status": "ok",
+      "area": 0.3888023670774457,
+      "objective_value": 0.3888023670774457,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8571,
+      "cpu_s": 80.478830242,
+      "status": "ok",
+      "area": 0.39788267588440934,
+      "objective_value": 0.39788267588440934,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8572,
+      "cpu_s": 80.486830833,
+      "status": "ok",
+      "area": 0.5178168848791265,
+      "objective_value": 0.5178168848791265,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8573,
+      "cpu_s": 80.494830534,
+      "status": "ok",
+      "area": 0.3851092718162381,
+      "objective_value": 0.3851092718162381,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8574,
+      "cpu_s": 80.506830328,
+      "status": "ok",
+      "area": 0.5540002232624927,
+      "objective_value": 0.5540002232624927,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8575,
+      "cpu_s": 80.514830436,
+      "status": "ok",
+      "area": 0.39146416308500837,
+      "objective_value": 0.39146416308500837,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8576,
+      "cpu_s": 80.52341942,
+      "status": "ok",
+      "area": 0.38739185073938287,
+      "objective_value": 0.38739185073938287,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8577,
+      "cpu_s": 80.531401821,
+      "status": "ok",
+      "area": 0.3887182076004748,
+      "objective_value": 0.3887182076004748,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8578,
+      "cpu_s": 80.543402267,
+      "status": "ok",
+      "area": 0.4136695319706617,
+      "objective_value": 0.4136695319706617,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8579,
+      "cpu_s": 80.551402125,
+      "status": "ok",
+      "area": 0.39216653424077813,
+      "objective_value": 0.39216653424077813,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8580,
+      "cpu_s": 80.559394418,
+      "status": "ok",
+      "area": 0.3918598619552251,
+      "objective_value": 0.3918598619552251,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8581,
+      "cpu_s": 80.573148089,
+      "status": "ok",
+      "area": 0.38700754461913117,
+      "objective_value": 0.38700754461913117,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8582,
+      "cpu_s": 80.581148117,
+      "status": "ok",
+      "area": 0.40389224012952185,
+      "objective_value": 0.40389224012952185,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8583,
+      "cpu_s": 80.58914832,
+      "status": "ok",
+      "area": 0.4035890760866576,
+      "objective_value": 0.4035890760866576,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8584,
+      "cpu_s": 80.6011474,
+      "status": "ok",
+      "area": 0.38258516234897405,
+      "objective_value": 0.38258516234897405,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8585,
+      "cpu_s": 80.609147922,
+      "status": "ok",
+      "area": 0.40437567234246635,
+      "objective_value": 0.40437567234246635,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8586,
+      "cpu_s": 80.618207008,
+      "status": "ok",
+      "area": 0.41553310231683005,
+      "objective_value": 0.41553310231683005,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8587,
+      "cpu_s": 80.630202918,
+      "status": "ok",
+      "area": 0.38375313632661995,
+      "objective_value": 0.38375313632661995,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8588,
+      "cpu_s": 80.638207322,
+      "status": "ok",
+      "area": 0.38229768861494234,
+      "objective_value": 0.38229768861494234,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8589,
+      "cpu_s": 80.650192949,
+      "status": "ok",
+      "area": 0.4249880467880059,
+      "objective_value": 0.4249880467880059,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8590,
+      "cpu_s": 80.658192714,
+      "status": "ok",
+      "area": 0.3881914757618242,
+      "objective_value": 0.3881914757618242,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8591,
+      "cpu_s": 80.667254282,
+      "status": "ok",
+      "area": 0.3869006808206089,
+      "objective_value": 0.3869006808206089,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8592,
+      "cpu_s": 80.67925174,
+      "status": "ok",
+      "area": 0.3858323173454996,
+      "objective_value": 0.3858323173454996,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8593,
+      "cpu_s": 80.687251775,
+      "status": "ok",
+      "area": 0.39104192444998626,
+      "objective_value": 0.39104192444998626,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8594,
+      "cpu_s": 80.699251585,
+      "status": "ok",
+      "area": 0.40175189960664304,
+      "objective_value": 0.40175189960664304,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8595,
+      "cpu_s": 80.707251847,
+      "status": "ok",
+      "area": 0.4116998332173735,
+      "objective_value": 0.4116998332173735,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8596,
+      "cpu_s": 80.716985443,
+      "status": "ok",
+      "area": 0.391761774637537,
+      "objective_value": 0.391761774637537,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8597,
+      "cpu_s": 80.728977874,
+      "status": "ok",
+      "area": 0.3989846547995258,
+      "objective_value": 0.3989846547995258,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8598,
+      "cpu_s": 80.736972612,
+      "status": "ok",
+      "area": 0.38941368802986476,
+      "objective_value": 0.38941368802986476,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8599,
+      "cpu_s": 80.744971928,
+      "status": "ok",
+      "area": 0.3857531358403754,
+      "objective_value": 0.3857531358403754,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8600,
+      "cpu_s": 80.756974459,
+      "status": "ok",
+      "area": 0.412496196743407,
+      "objective_value": 0.412496196743407,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8601,
+      "cpu_s": 80.766374577,
+      "status": "ok",
+      "area": 0.3832735805224639,
+      "objective_value": 0.3832735805224639,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8602,
+      "cpu_s": 80.774373393,
+      "status": "ok",
+      "area": 0.3881950365262295,
+      "objective_value": 0.3881950365262295,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8603,
+      "cpu_s": 80.786373313,
+      "status": "ok",
+      "area": 0.398076086706078,
+      "objective_value": 0.398076086706078,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8604,
+      "cpu_s": 80.794373202,
+      "status": "ok",
+      "area": 0.4168288104870895,
+      "objective_value": 0.4168288104870895,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8605,
+      "cpu_s": 80.806372698,
+      "status": "ok",
+      "area": 0.38610796839575307,
+      "objective_value": 0.38610796839575307,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8606,
+      "cpu_s": 80.81541372,
+      "status": "ok",
+      "area": 0.38601890379572934,
+      "objective_value": 0.38601890379572934,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8607,
+      "cpu_s": 80.823413469,
+      "status": "ok",
+      "area": 0.38572650153022264,
+      "objective_value": 0.38572650153022264,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8608,
+      "cpu_s": 80.835413257,
+      "status": "ok",
+      "area": 0.4087912923101113,
+      "objective_value": 0.4087912923101113,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8609,
+      "cpu_s": 80.843413013,
+      "status": "ok",
+      "area": 0.4002599655368623,
+      "objective_value": 0.4002599655368623,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8610,
+      "cpu_s": 80.855412824,
+      "status": "ok",
+      "area": 0.4254763208503628,
+      "objective_value": 0.4254763208503628,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8611,
+      "cpu_s": 80.865261228,
+      "status": "ok",
+      "area": 0.40526003040874364,
+      "objective_value": 0.40526003040874364,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8612,
+      "cpu_s": 80.873261754,
+      "status": "ok",
+      "area": 0.3857471129441677,
+      "objective_value": 0.3857471129441677,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8613,
+      "cpu_s": 80.881260967,
+      "status": "ok",
+      "area": 0.39814624813957694,
+      "objective_value": 0.39814624813957694,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8614,
+      "cpu_s": 80.893261049,
+      "status": "ok",
+      "area": 0.39415376916330974,
+      "objective_value": 0.39415376916330974,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8615,
+      "cpu_s": 80.90126078,
+      "status": "ok",
+      "area": 0.4216300805904854,
+      "objective_value": 0.4216300805904854,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8616,
+      "cpu_s": 80.913869425,
+      "status": "ok",
+      "area": 0.3978840639660927,
+      "objective_value": 0.3978840639660927,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8617,
+      "cpu_s": 80.921869825,
+      "status": "ok",
+      "area": 0.38744950144429646,
+      "objective_value": 0.38744950144429646,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8618,
+      "cpu_s": 80.92986926,
+      "status": "ok",
+      "area": 0.38370157311050884,
+      "objective_value": 0.38370157311050884,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8619,
+      "cpu_s": 80.941869646,
+      "status": "ok",
+      "area": 0.3927388133443006,
+      "objective_value": 0.3927388133443006,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8620,
+      "cpu_s": 80.949869601,
+      "status": "ok",
+      "area": 0.4027687790788776,
+      "objective_value": 0.4027687790788776,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8621,
+      "cpu_s": 80.959611946,
+      "status": "ok",
+      "area": 0.3870800538977271,
+      "objective_value": 0.3870800538977271,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8622,
+      "cpu_s": 80.971621205,
+      "status": "ok",
+      "area": 0.4161769735284872,
+      "objective_value": 0.4161769735284872,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8623,
+      "cpu_s": 80.979609063,
+      "status": "ok",
+      "area": 0.3830420623741197,
+      "objective_value": 0.3830420623741197,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8624,
+      "cpu_s": 80.987615096,
+      "status": "ok",
+      "area": 0.3933784835372955,
+      "objective_value": 0.3933784835372955,
+      "min_area_so_far": 0.38215270456219047
+    },
+    {
+      "call": 8625,
+      "cpu_s": 80.999609421,
+      "status": "ok",
+      "area": 0.3915841415188415,
+      "objective_value": 0.3915841415188415,
+      "min_area_so_far": 0.38215270456219047
+    }
+  ],
+  "eval_log_dropped": 8497,
+  "cross_cutoff_evals_excluded": 0,
+  "selected_params": [
+    0.1593911275094515,
+    0.5019321908870709,
+    0.8617562185034475,
+    -0.6022619591277725,
+    -0.8227493540860208,
+    0.3328729737714107,
+    0.9568248427403478,
+    0.11256461618195834,
+    -0.04318827105262607,
+    -0.06708514206767435,
+    0.048731571307924715,
+    0.03435122014576497,
+    0.052828078909027854
+  ],
+  "selected_search_area": 0.38215270456219047,
+  "optimizer_terminated_before_deadline": false,
+  "validation": {
+    "status": "ok",
+    "raw": [
+      {
+        "step_fraction": 0.0001,
+        "scale": 274877906944,
+        "status": "ok",
+        "eps": 0.005,
+        "geometry_backend": "pyclipper",
+        "backend_version": "1.4.0",
+        "max_step": 0.002074272040782122,
+        "polygon_count": 1598,
+        "primitive_count": 126,
+        "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+        "max_corner_radius": 0.9296695430225163,
+        "numeric_outer_area": 0.35856250735577533,
+        "wall_s": 1.3114874540042365,
+        "cpu_s": 1.3105381249999937
+      },
+      {
+        "step_fraction": 0.0001,
+        "scale": 1099511627776,
+        "status": "ok",
+        "eps": 0.005,
+        "geometry_backend": "pyclipper",
+        "backend_version": "1.4.0",
+        "max_step": 0.002074272040782122,
+        "polygon_count": 1598,
+        "primitive_count": 126,
+        "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+        "max_corner_radius": 0.9296695430225163,
+        "numeric_outer_area": 0.358562507342724,
+        "wall_s": 1.3994862740073586,
+        "cpu_s": 1.3461226040000014
+      },
+      {
+        "step_fraction": 5e-05,
+        "scale": 274877906944,
+        "status": "ok",
+        "eps": 0.005,
+        "geometry_backend": "pyclipper",
+        "backend_version": "1.4.0",
+        "max_step": 0.001466731793194118,
+        "polygon_count": 2238,
+        "primitive_count": 126,
+        "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+        "max_corner_radius": 0.9296695430225163,
+        "numeric_outer_area": 0.3583452044506485,
+        "wall_s": 3.0825065609969897,
+        "cpu_s": 2.9303902799999975
+      },
+      {
+        "step_fraction": 5e-05,
+        "scale": 1099511627776,
+        "status": "ok",
+        "eps": 0.005,
+        "geometry_backend": "pyclipper",
+        "backend_version": "1.4.0",
+        "max_step": 0.001466731793194118,
+        "polygon_count": 2238,
+        "primitive_count": 126,
+        "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+        "max_corner_radius": 0.9296695430225163,
+        "numeric_outer_area": 0.35834520443636486,
+        "wall_s": 3.120377264000126,
+        "cpu_s": 2.9458987309999998
+      }
+    ],
+    "relative_tolerance": 0.005,
+    "validation_cpu_s": 8.535443591999993,
+    "numeric_outer_area_range": [
+      0.35834520443636486,
+      0.35856250735577533
+    ],
+    "relative_discrepancy": 0.000606039156221242
+  },
+  "validation_cpu_s": 8.536309185999997,
+  "validation_wall_s": 8.918996177002555,
+  "search_cpu_s": 80.684922193,
+  "search_wall_s": 95.62513723500888,
+  "total_cpu_s": 114.600261923,
+  "misc_cpu_s": 0.32050706299999376,
+  "wall_s": 130.51126982001006,
+  "overshoot_cpu_s": 0.0,
+  "gates": {
+    "population_initialized": true,
+    "validation_quality_ok": true,
+    "within_total_budget": true
+  },
+  "publication_note": "total_cpu_s is re-measured after the first publication write; a single bounded rewrite keeps the record honest and demotes a score to over_budget when that measurement exceeds B. The residual CPU of the very last rewrite itself is below the gate granularity.",
+  "topk_k": 4,
+  "topk": [
+    {
+      "rank": 1,
+      "call": 8527,
+      "coarse_area": 0.38215270456219047,
+      "params": [
+        0.1593911275094515,
+        0.5019321908870709,
+        0.8617562185034475,
+        -0.6022619591277725,
+        -0.8227493540860208,
+        0.3328729737714107,
+        0.9568248427403478,
+        0.11256461618195834,
+        -0.04318827105262607,
+        -0.06708514206767435,
+        0.048731571307924715,
+        0.03435122014576497,
+        0.052828078909027854
+      ],
+      "validation": {
+        "status": "ok",
+        "raw": [
+          {
+            "step_fraction": 0.0001,
+            "scale": 274877906944,
+            "status": "ok",
+            "eps": 0.005,
+            "geometry_backend": "pyclipper",
+            "backend_version": "1.4.0",
+            "max_step": 0.002074272040782122,
+            "polygon_count": 1598,
+            "primitive_count": 126,
+            "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+            "max_corner_radius": 0.9296695430225163,
+            "numeric_outer_area": 0.35856250735577533,
+            "wall_s": 1.3114874540042365,
+            "cpu_s": 1.3105381249999937
+          },
+          {
+            "step_fraction": 0.0001,
+            "scale": 1099511627776,
+            "status": "ok",
+            "eps": 0.005,
+            "geometry_backend": "pyclipper",
+            "backend_version": "1.4.0",
+            "max_step": 0.002074272040782122,
+            "polygon_count": 1598,
+            "primitive_count": 126,
+            "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+            "max_corner_radius": 0.9296695430225163,
+            "numeric_outer_area": 0.358562507342724,
+            "wall_s": 1.3994862740073586,
+            "cpu_s": 1.3461226040000014
+          },
+          {
+            "step_fraction": 5e-05,
+            "scale": 274877906944,
+            "status": "ok",
+            "eps": 0.005,
+            "geometry_backend": "pyclipper",
+            "backend_version": "1.4.0",
+            "max_step": 0.001466731793194118,
+            "polygon_count": 2238,
+            "primitive_count": 126,
+            "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+            "max_corner_radius": 0.9296695430225163,
+            "numeric_outer_area": 0.3583452044506485,
+            "wall_s": 3.0825065609969897,
+            "cpu_s": 2.9303902799999975
+          },
+          {
+            "step_fraction": 5e-05,
+            "scale": 1099511627776,
+            "status": "ok",
+            "eps": 0.005,
+            "geometry_backend": "pyclipper",
+            "backend_version": "1.4.0",
+            "max_step": 0.001466731793194118,
+            "polygon_count": 2238,
+            "primitive_count": 126,
+            "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+            "max_corner_radius": 0.9296695430225163,
+            "numeric_outer_area": 0.35834520443636486,
+            "wall_s": 3.120377264000126,
+            "cpu_s": 2.9458987309999998
+          }
+        ],
+        "relative_tolerance": 0.005,
+        "validation_cpu_s": 8.535443591999993,
+        "numeric_outer_area_range": [
+          0.35834520443636486,
+          0.35856250735577533
+        ],
+        "relative_discrepancy": 0.000606039156221242
+      },
+      "numeric_outer_area": 0.35856250735577533
+    },
+    {
+      "rank": 2,
+      "call": 8588,
+      "coarse_area": 0.38229768861494234,
+      "params": [
+        0.18459951860117152,
+        0.5371891945477973,
+        0.8914443999711301,
+        -0.5837561614893079,
+        -0.8406804850256191,
+        0.30704508262896635,
+        0.9467026527187756,
+        0.12747295447085671,
+        -0.04314683676011427,
+        -0.06687976549500474,
+        0.044882157493254526,
+        0.04002219669895091,
+        0.04597340262934668
+      ],
+      "validation": {
+        "status": "ok",
+        "raw": [
+          {
+            "step_fraction": 0.0001,
+            "scale": 274877906944,
+            "status": "ok",
+            "eps": 0.005,
+            "geometry_backend": "pyclipper",
+            "backend_version": "1.4.0",
+            "max_step": 0.002068732476373777,
+            "polygon_count": 1598,
+            "primitive_count": 126,
+            "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+            "max_corner_radius": 0.9346550683015015,
+            "numeric_outer_area": 0.3566343451189843,
+            "wall_s": 1.405383418998099,
+            "cpu_s": 1.3275215660000015
+          },
+          {
+            "step_fraction": 0.0001,
+            "scale": 1099511627776,
+            "status": "ok",
+            "eps": 0.005,
+            "geometry_backend": "pyclipper",
+            "backend_version": "1.4.0",
+            "max_step": 0.002068732476373777,
+            "polygon_count": 1598,
+            "primitive_count": 126,
+            "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+            "max_corner_radius": 0.9346550683015015,
+            "numeric_outer_area": 0.3566343451050276,
+            "wall_s": 1.408810196997365,
+            "cpu_s": 1.3312529659999939
+          },
+          {
+            "step_fraction": 5e-05,
+            "scale": 274877906944,
+            "status": "ok",
+            "eps": 0.005,
+            "geometry_backend": "pyclipper",
+            "backend_version": "1.4.0",
+            "max_step": 0.001462814729898792,
+            "polygon_count": 2238,
+            "primitive_count": 126,
+            "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+            "max_corner_radius": 0.9346550683015015,
+            "numeric_outer_area": 0.3563937896562924,
+            "wall_s": 3.041887019004207,
+            "cpu_s": 2.869543996999994
+          },
+          {
+            "step_fraction": 5e-05,
+            "scale": 1099511627776,
+            "status": "ok",
+            "eps": 0.005,
+            "geometry_backend": "pyclipper",
+            "backend_version": "1.4.0",
+            "max_step": 0.001462814729898792,
+            "polygon_count": 2238,
+            "primitive_count": 126,
+            "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+            "max_corner_radius": 0.9346550683015015,
+            "numeric_outer_area": 0.356393789642524,
+            "wall_s": 3.115322006997303,
+            "cpu_s": 2.8915601820000063
+          }
+        ],
+        "relative_tolerance": 0.005,
+        "validation_cpu_s": 8.425468870000003,
+        "numeric_outer_area_range": [
+          0.356393789642524,
+          0.3566343451189843
+        ],
+        "relative_discrepancy": 0.0006745157322972764
+      },
+      "numeric_outer_area": 0.3566343451189843
+    },
+    {
+      "rank": 3,
+      "call": 8584,
+      "coarse_area": 0.38258516234897405,
+      "params": [
+        0.025668640578373036,
+        0.5736116021948656,
+        0.8376321055290854,
+        -0.6142586081015597,
+        -0.7998756633920923,
+        0.3546320250683739,
+        0.9103463685062037,
+        0.11472183041827488,
+        -0.04377972742558378,
+        -0.0671524033605908,
+        0.0478403406677419,
+        0.036357863051074135,
+        0.052199063147350455
+      ],
+      "validation": {
+        "status": "ok",
+        "raw": [
+          {
+            "step_fraction": 0.0001,
+            "scale": 274877906944,
+            "status": "ok",
+            "eps": 0.005,
+            "geometry_backend": "pyclipper",
+            "backend_version": "1.4.0",
+            "max_step": 0.0020945436124191995,
+            "polygon_count": 1598,
+            "primitive_count": 126,
+            "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+            "max_corner_radius": 0.911761428610138,
+            "numeric_outer_area": 0.358433214848657,
+            "wall_s": 1.4186656569945626,
+            "cpu_s": 1.3386063459999917
+          },
+          {
+            "step_fraction": 0.0001,
+            "scale": 1099511627776,
+            "status": "ok",
+            "eps": 0.005,
+            "geometry_backend": "pyclipper",
+            "backend_version": "1.4.0",
+            "max_step": 0.0020945436124191995,
+            "polygon_count": 1598,
+            "primitive_count": 126,
+            "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+            "max_corner_radius": 0.911761428610138,
+            "numeric_outer_area": 0.3584332148349825,
+            "wall_s": 1.431322791002458,
+            "cpu_s": 1.3528996649999954
+          },
+          {
+            "step_fraction": 5e-05,
+            "scale": 274877906944,
+            "status": "ok",
+            "eps": 0.005,
+            "geometry_backend": "pyclipper",
+            "backend_version": "1.4.0",
+            "max_step": 0.0014810659579908955,
+            "polygon_count": 2238,
+            "primitive_count": 126,
+            "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+            "max_corner_radius": 0.911761428610138,
+            "numeric_outer_area": 0.35820134481756655,
+            "wall_s": 2.956111631996464,
+            "cpu_s": 2.8770213670000118
+          },
+          {
+            "step_fraction": 5e-05,
+            "scale": 1099511627776,
+            "status": "ok",
+            "eps": 0.005,
+            "geometry_backend": "pyclipper",
+            "backend_version": "1.4.0",
+            "max_step": 0.0014810659579908955,
+            "polygon_count": 2238,
+            "primitive_count": 126,
+            "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+            "max_corner_radius": 0.911761428610138,
+            "numeric_outer_area": 0.3582013448028009,
+            "wall_s": 2.8897008070052834,
+            "cpu_s": 2.849288511999987
+          }
+        ],
+        "relative_tolerance": 0.005,
+        "validation_cpu_s": 8.422589857999995,
+        "numeric_outer_area_range": [
+          0.3582013448028009,
+          0.358433214848657
+        ],
+        "relative_discrepancy": 0.0006468988817176659
+      },
+      "numeric_outer_area": 0.358433214848657
+    },
+    {
+      "rank": 4,
+      "call": 8508,
+      "coarse_area": 0.3827312914979825,
+      "params": [
+        0.4232552630082802,
+        0.5273533505280243,
+        0.8555650568258117,
+        -0.557465127198955,
+        -0.8528389413135067,
+        0.33667887207128655,
+        0.9613278503188554,
+        0.11789944719894818,
+        -0.042936144039507906,
+        -0.06704380015011863,
+        0.04765056467667972,
+        0.035748146602199826,
+        0.053734269261169976
+      ],
+      "validation": {
+        "status": "ok",
+        "raw": [
+          {
+            "step_fraction": 0.0001,
+            "scale": 274877906944,
+            "status": "ok",
+            "eps": 0.005,
+            "geometry_backend": "pyclipper",
+            "backend_version": "1.4.0",
+            "max_step": 0.0020718253727562367,
+            "polygon_count": 1598,
+            "primitive_count": 126,
+            "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+            "max_corner_radius": 0.9318665772242386,
+            "numeric_outer_area": 0.35837121422777457,
+            "wall_s": 1.3091196339955786,
+            "cpu_s": 1.2945411860000036
+          },
+          {
+            "step_fraction": 0.0001,
+            "scale": 1099511627776,
+            "status": "ok",
+            "eps": 0.005,
+            "geometry_backend": "pyclipper",
+            "backend_version": "1.4.0",
+            "max_step": 0.0020718253727562367,
+            "polygon_count": 1598,
+            "primitive_count": 126,
+            "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+            "max_corner_radius": 0.9318665772242386,
+            "numeric_outer_area": 0.35837121421432167,
+            "wall_s": 1.3073952120030299,
+            "cpu_s": 1.3017780489999922
+          },
+          {
+            "step_fraction": 5e-05,
+            "scale": 274877906944,
+            "status": "ok",
+            "eps": 0.005,
+            "geometry_backend": "pyclipper",
+            "backend_version": "1.4.0",
+            "max_step": 0.0014650017377578735,
+            "polygon_count": 2238,
+            "primitive_count": 126,
+            "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+            "max_corner_radius": 0.9318665772242386,
+            "numeric_outer_area": 0.3581446058795128,
+            "wall_s": 2.8069533579982817,
+            "cpu_s": 2.800304175000008
+          },
+          {
+            "step_fraction": 5e-05,
+            "scale": 1099511627776,
+            "status": "ok",
+            "eps": 0.005,
+            "geometry_backend": "pyclipper",
+            "backend_version": "1.4.0",
+            "max_step": 0.0014650017377578735,
+            "polygon_count": 2238,
+            "primitive_count": 126,
+            "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+            "max_corner_radius": 0.9318665772242386,
+            "numeric_outer_area": 0.358144605865947,
+            "wall_s": 2.8059331370022846,
+            "cpu_s": 2.8010587010000023
+          }
+        ],
+        "relative_tolerance": 0.005,
+        "validation_cpu_s": 8.205683379000007,
+        "numeric_outer_area_range": [
+          0.358144605865947,
+          0.35837121422777457
+        ],
+        "relative_discrepancy": 0.0006323285822938796
+      },
+      "numeric_outer_area": 0.35837121422777457
+    }
+  ],
+  "topk_note": "topk is an opt-in diagnostic (--topk k>=1): the k best coarse candidates whose evaluations finished strictly before search_deadline_cpu_s, each re-validated by the same four-fold validate and ranked by max(range). topk never replaces selected_params, never changes the default gate order, and topk_cpu_s is the extra process CPU spent beyond the first validation.",
+  "topk_cpu_s": 25.05745222200001,
+  "topk_wiring_ok": true,
+  "coarse_shortlist": [
+    {
+      "rank": 1,
+      "coarse_area": 0.38215270456219047,
+      "call": 8527,
+      "params": [
+        0.1593911275094515,
+        0.5019321908870709,
+        0.8617562185034475,
+        -0.6022619591277725,
+        -0.8227493540860208,
+        0.3328729737714107,
+        0.9568248427403478,
+        0.11256461618195834,
+        -0.04318827105262607,
+        -0.06708514206767435,
+        0.048731571307924715,
+        0.03435122014576497,
+        0.052828078909027854
+      ]
+    },
+    {
+      "rank": 2,
+      "coarse_area": 0.38229768861494234,
+      "call": 8588,
+      "params": [
+        0.18459951860117152,
+        0.5371891945477973,
+        0.8914443999711301,
+        -0.5837561614893079,
+        -0.8406804850256191,
+        0.30704508262896635,
+        0.9467026527187756,
+        0.12747295447085671,
+        -0.04314683676011427,
+        -0.06687976549500474,
+        0.044882157493254526,
+        0.04002219669895091,
+        0.04597340262934668
+      ]
+    },
+    {
+      "rank": 3,
+      "coarse_area": 0.38258516234897405,
+      "call": 8584,
+      "params": [
+        0.025668640578373036,
+        0.5736116021948656,
+        0.8376321055290854,
+        -0.6142586081015597,
+        -0.7998756633920923,
+        0.3546320250683739,
+        0.9103463685062037,
+        0.11472183041827488,
+        -0.04377972742558378,
+        -0.0671524033605908,
+        0.0478403406677419,
+        0.036357863051074135,
+        0.052199063147350455
+      ]
+    },
+    {
+      "rank": 4,
+      "coarse_area": 0.3827312914979825,
+      "call": 8508,
+      "params": [
+        0.4232552630082802,
+        0.5273533505280243,
+        0.8555650568258117,
+        -0.557465127198955,
+        -0.8528389413135067,
+        0.33667887207128655,
+        0.9613278503188554,
+        0.11789944719894818,
+        -0.042936144039507906,
+        -0.06704380015011863,
+        0.04765056467667972,
+        0.035748146602199826,
+        0.053734269261169976
+      ]
+    }
+  ],
+  "topk_shared_cpu_s": 89.53729892,
+  "numeric_outer_area": 0.35856250735577533
+}

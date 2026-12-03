@@ -1,0 +1,1283 @@
+{
+  "mode": "total_run",
+  "protocol": "A_total_cpu",
+  "family": "smooth",
+  "eps": 0.005,
+  "K": 32,
+  "dimension": 13,
+  "bounds": [
+    [
+      -3.0,
+      3.0
+    ],
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      -0.5,
+      0.5
+    ],
+    [
+      -0.5,
+      0.5
+    ],
+    [
+      -0.5,
+      0.5
+    ],
+    [
+      -0.5,
+      0.5
+    ],
+    [
+      -0.5,
+      0.5
+    ],
+    [
+      -0.5,
+      0.5
+    ]
+  ],
+  "population_evals": 65,
+  "motion": "continuous repaired pivot/linear-pose mirror about final center x",
+  "step_fraction": 0.1,
+  "seed": 4,
+  "requested_total_budget_cpu_s": 120.0,
+  "reserved_validation_cpu_s": 39.0,
+  "search_deadline_cpu_s": 81.0,
+  "de": {
+    "popsize": 5,
+    "workers": 1,
+    "polish": false,
+    "updating": "immediate",
+    "tol": 0,
+    "maxiter": 100000,
+    "rng": "fresh np.random.default_rng(seed) per invocation"
+  },
+  "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+  "cpu_accounting_note": "Phase CPU is process_time() minus cpu_offset_s.",
+  "selection_note": "selected_params is the best completed coarse candidate whose evaluation finished strictly before search_deadline_cpu_s; an evaluation that crosses the deadline is counted but never eligible.",
+  "score_source_note": "numeric_outer_area is the maximum of the four independent validation areas: a conservative numerical observation, not a rigorous bound.",
+  "environment": {
+    "python": "3.11.18",
+    "scipy": "1.17.1",
+    "numpy": "2.4.6",
+    "pyclipper": "1.4.0",
+    "affinity_core_count": 1,
+    "affinity_status": "single",
+    "affinity_detail": "affinity count=1",
+    "nice": 10,
+    "protocol_a_equivalent": true
+  },
+  "code_sha256": [
+    {
+      "file": "budget_total_integer.py",
+      "sha256": "4b1fc44aecddd731119a7b752e11cf26a7bd7e4c768758dba2a10964c266c86e"
+    },
+    {
+      "file": "budget_search_integer.py",
+      "sha256": "142e10af8256be60ff25c7a7e20175afb1fcada75a66cbaddd387a58a489386c"
+    },
+    {
+      "file": "integer_motion_area.py",
+      "sha256": "b95acd18b525e8ae79bbfae853210ef85dde216f4184294d7571f10923796af8"
+    },
+    {
+      "file": "motion_adapters.py",
+      "sha256": "518b41162febd59b06cf17a8d15c09f7663f0a35e0ced7a381eea4c72518f719"
+    },
+    {
+      "file": "smooth_pivot.py",
+      "sha256": "90d7aa87ebd2dad7f9d1a1706cebe95a23c1e8caf29d9105b04ba0c8e539aee2"
+    },
+    {
+      "file": "hierarchical_pivot.py",
+      "sha256": "e54a361289b36abf1325d82c27965ebe41571f81fd041d78f34854b0d0450ee3"
+    },
+    {
+      "file": "pivot_slide.py",
+      "sha256": "24531dbb1e656b6b4c5c7c7a3c5474b651b53b6a87312a08179e72dea6aa1b8c"
+    },
+    {
+      "file": "v2_numerical_enclosure.py",
+      "sha256": "504d436ffa8ef1cba251994e3d6c07c8c662f0df23c0b5a07915da182973911b"
+    },
+    {
+      "file": "keich_motion.py",
+      "sha256": "86f69951038e5acb98e06eac53e1ab30f25d1c12656203b65c33870168c3b7fa"
+    }
+  ],
+  "excluded_nonoptimized_baselines": [
+    "keich_n4",
+    "keich_n5"
+  ],
+  "aggregate_ranking_authorized": false,
+  "resume_policy": "unsupported; every cell is an independent cold start and never reuses prior results",
+  "external_timeout_note": "Native pyclipper union is not preemptible; run under an external wall timeout (e.g. timeout --kill-after=10s). CPU may overshoot the search deadline by one evaluation; validation always runs to completion even when it exceeds the reserved R_f.",
+  "sigkill_note": "If status is still 'running' the process was SIGKILLed before publishing a terminal state; such a record is never ranked, scored, resumed or aggregated.",
+  "status": "complete",
+  "search_started": true,
+  "calls": 9058,
+  "valid_calls": 9058,
+  "failed_calls": [],
+  "failed_count": 0,
+  "failed_log_dropped": 0,
+  "eval_log": [
+    {
+      "call": 8931,
+      "cpu_s": 79.59545101900001,
+      "status": "ok",
+      "area": 0.3932513498979792,
+      "objective_value": 0.3932513498979792,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8932,
+      "cpu_s": 79.60669391700002,
+      "status": "ok",
+      "area": 0.39712201194572205,
+      "objective_value": 0.39712201194572205,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8933,
+      "cpu_s": 79.61765026799999,
+      "status": "ok",
+      "area": 0.4009452880495908,
+      "objective_value": 0.4009452880495908,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8934,
+      "cpu_s": 79.628164461,
+      "status": "ok",
+      "area": 0.3985119343644658,
+      "objective_value": 0.3985119343644658,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8935,
+      "cpu_s": 79.63882889,
+      "status": "ok",
+      "area": 0.4009394004257104,
+      "objective_value": 0.4009394004257104,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8936,
+      "cpu_s": 79.65050632600001,
+      "status": "ok",
+      "area": 0.40024208613719964,
+      "objective_value": 0.40024208613719964,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8937,
+      "cpu_s": 79.662403792,
+      "status": "ok",
+      "area": 0.3959132029458212,
+      "objective_value": 0.3959132029458212,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8938,
+      "cpu_s": 79.67498040100001,
+      "status": "ok",
+      "area": 0.4011436818937502,
+      "objective_value": 0.4011436818937502,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8939,
+      "cpu_s": 79.68234787500002,
+      "status": "ok",
+      "area": 0.3939877863335999,
+      "objective_value": 0.3939877863335999,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8940,
+      "cpu_s": 79.69290259099999,
+      "status": "ok",
+      "area": 0.3969502144879469,
+      "objective_value": 0.3969502144879469,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8941,
+      "cpu_s": 79.707899528,
+      "status": "ok",
+      "area": 0.3954479059491188,
+      "objective_value": 0.3954479059491188,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8942,
+      "cpu_s": 79.719762332,
+      "status": "ok",
+      "area": 0.4096296636907486,
+      "objective_value": 0.4096296636907486,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8943,
+      "cpu_s": 79.729377362,
+      "status": "ok",
+      "area": 0.8439038650620044,
+      "objective_value": 0.8439038650620044,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8944,
+      "cpu_s": 79.740198132,
+      "status": "ok",
+      "area": 0.4027854123421928,
+      "objective_value": 0.4027854123421928,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8945,
+      "cpu_s": 79.751074447,
+      "status": "ok",
+      "area": 0.39305329822631246,
+      "objective_value": 0.39305329822631246,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8946,
+      "cpu_s": 79.763039377,
+      "status": "ok",
+      "area": 0.4021243717138513,
+      "objective_value": 0.4021243717138513,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8947,
+      "cpu_s": 79.77375985600001,
+      "status": "ok",
+      "area": 0.7275139454532504,
+      "objective_value": 0.7275139454532504,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8948,
+      "cpu_s": 79.78452327699999,
+      "status": "ok",
+      "area": 0.402042725097824,
+      "objective_value": 0.402042725097824,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8949,
+      "cpu_s": 79.795162867,
+      "status": "ok",
+      "area": 0.43922736648391775,
+      "objective_value": 0.43922736648391775,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8950,
+      "cpu_s": 79.80574327800001,
+      "status": "ok",
+      "area": 0.5403612371029972,
+      "objective_value": 0.5403612371029972,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8951,
+      "cpu_s": 79.81813917699999,
+      "status": "ok",
+      "area": 0.5491968644676651,
+      "objective_value": 0.5491968644676651,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8952,
+      "cpu_s": 79.82885457900001,
+      "status": "ok",
+      "area": 0.6042309013762482,
+      "objective_value": 0.6042309013762482,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8953,
+      "cpu_s": 79.841028326,
+      "status": "ok",
+      "area": 0.39415183818811284,
+      "objective_value": 0.39415183818811284,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8954,
+      "cpu_s": 79.85191675899999,
+      "status": "ok",
+      "area": 0.3997383819608871,
+      "objective_value": 0.3997383819608871,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8955,
+      "cpu_s": 79.85947400600001,
+      "status": "ok",
+      "area": 0.4089367300923186,
+      "objective_value": 0.4089367300923186,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8956,
+      "cpu_s": 79.87360472800002,
+      "status": "ok",
+      "area": 0.396270970223785,
+      "objective_value": 0.396270970223785,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8957,
+      "cpu_s": 79.88505565000001,
+      "status": "ok",
+      "area": 0.3955982005261981,
+      "objective_value": 0.3955982005261981,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8958,
+      "cpu_s": 79.897182403,
+      "status": "ok",
+      "area": 0.40383748891499843,
+      "objective_value": 0.40383748891499843,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8959,
+      "cpu_s": 79.90775711600001,
+      "status": "ok",
+      "area": 0.3970707170930828,
+      "objective_value": 0.3970707170930828,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8960,
+      "cpu_s": 79.91762287000002,
+      "status": "ok",
+      "area": 0.3979525911403377,
+      "objective_value": 0.3979525911403377,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8961,
+      "cpu_s": 79.92812813799999,
+      "status": "ok",
+      "area": 0.40570628220720767,
+      "objective_value": 0.40570628220720767,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8962,
+      "cpu_s": 79.942241727,
+      "status": "ok",
+      "area": 0.39249390123851263,
+      "objective_value": 0.39249390123851263,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8963,
+      "cpu_s": 79.951919553,
+      "status": "ok",
+      "area": 0.3977297204842436,
+      "objective_value": 0.3977297204842436,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8964,
+      "cpu_s": 79.963252346,
+      "status": "ok",
+      "area": 0.39750554492520823,
+      "objective_value": 0.39750554492520823,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8965,
+      "cpu_s": 79.97368880700002,
+      "status": "ok",
+      "area": 0.4461725053937564,
+      "objective_value": 0.4461725053937564,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8966,
+      "cpu_s": 79.98674196400002,
+      "status": "ok",
+      "area": 0.3955923073205109,
+      "objective_value": 0.3955923073205109,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8967,
+      "cpu_s": 79.99840900100001,
+      "status": "ok",
+      "area": 0.4090709024309437,
+      "objective_value": 0.4090709024309437,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8968,
+      "cpu_s": 80.00961513400001,
+      "status": "ok",
+      "area": 0.3965782864403442,
+      "objective_value": 0.3965782864403442,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8969,
+      "cpu_s": 80.020381624,
+      "status": "ok",
+      "area": 0.6235337602955123,
+      "objective_value": 0.6235337602955123,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8970,
+      "cpu_s": 80.028805902,
+      "status": "ok",
+      "area": 0.5442237541434751,
+      "objective_value": 0.5442237541434751,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8971,
+      "cpu_s": 80.04286440900002,
+      "status": "ok",
+      "area": 0.3979320632884491,
+      "objective_value": 0.3979320632884491,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8972,
+      "cpu_s": 80.05242459200001,
+      "status": "ok",
+      "area": 0.3921936880792495,
+      "objective_value": 0.3921936880792495,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8973,
+      "cpu_s": 80.06450577,
+      "status": "ok",
+      "area": 0.3927445529794569,
+      "objective_value": 0.3927445529794569,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8974,
+      "cpu_s": 80.07582911000002,
+      "status": "ok",
+      "area": 0.3963024106674932,
+      "objective_value": 0.3963024106674932,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8975,
+      "cpu_s": 80.08617252500001,
+      "status": "ok",
+      "area": 0.396095337691975,
+      "objective_value": 0.396095337691975,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8976,
+      "cpu_s": 80.098454983,
+      "status": "ok",
+      "area": 0.39491518400233167,
+      "objective_value": 0.39491518400233167,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8977,
+      "cpu_s": 80.10849908600001,
+      "status": "ok",
+      "area": 0.649225124194852,
+      "objective_value": 0.649225124194852,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8978,
+      "cpu_s": 80.11896394400001,
+      "status": "ok",
+      "area": 0.3952086266383949,
+      "objective_value": 0.3952086266383949,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8979,
+      "cpu_s": 80.130377913,
+      "status": "ok",
+      "area": 0.39714121708867756,
+      "objective_value": 0.39714121708867756,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8980,
+      "cpu_s": 80.14211369800002,
+      "status": "ok",
+      "area": 0.45935016019827957,
+      "objective_value": 0.45935016019827957,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8981,
+      "cpu_s": 80.153826191,
+      "status": "ok",
+      "area": 0.4048044697048975,
+      "objective_value": 0.4048044697048975,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8982,
+      "cpu_s": 80.164288404,
+      "status": "ok",
+      "area": 0.3984224454444141,
+      "objective_value": 0.3984224454444141,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8983,
+      "cpu_s": 80.175533802,
+      "status": "ok",
+      "area": 0.39503380684354605,
+      "objective_value": 0.39503380684354605,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8984,
+      "cpu_s": 80.185407636,
+      "status": "ok",
+      "area": 0.3944090836617756,
+      "objective_value": 0.3944090836617756,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8985,
+      "cpu_s": 80.197460069,
+      "status": "ok",
+      "area": 0.39590595513049065,
+      "objective_value": 0.39590595513049065,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8986,
+      "cpu_s": 80.20889667800002,
+      "status": "ok",
+      "area": 0.3934004988991282,
+      "objective_value": 0.3934004988991282,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8987,
+      "cpu_s": 80.219104212,
+      "status": "ok",
+      "area": 0.40778027196088595,
+      "objective_value": 0.40778027196088595,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8988,
+      "cpu_s": 80.229808995,
+      "status": "ok",
+      "area": 0.4131745455875929,
+      "objective_value": 0.4131745455875929,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8989,
+      "cpu_s": 80.24038947800001,
+      "status": "ok",
+      "area": 0.701842968082823,
+      "objective_value": 0.701842968082823,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8990,
+      "cpu_s": 80.24808801600001,
+      "status": "ok",
+      "area": 0.4037428412990087,
+      "objective_value": 0.4037428412990087,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8991,
+      "cpu_s": 80.261617131,
+      "status": "ok",
+      "area": 0.4716480784132874,
+      "objective_value": 0.4716480784132874,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8992,
+      "cpu_s": 80.268646419,
+      "status": "ok",
+      "area": 0.4120101706603794,
+      "objective_value": 0.4120101706603794,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8993,
+      "cpu_s": 80.28242666500002,
+      "status": "ok",
+      "area": 0.39352054356828864,
+      "objective_value": 0.39352054356828864,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8994,
+      "cpu_s": 80.292560838,
+      "status": "ok",
+      "area": 0.41849252248892127,
+      "objective_value": 0.41849252248892127,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8995,
+      "cpu_s": 80.30365472999999,
+      "status": "ok",
+      "area": 0.4385093401776607,
+      "objective_value": 0.4385093401776607,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8996,
+      "cpu_s": 80.31481145400001,
+      "status": "ok",
+      "area": 0.41204145519773916,
+      "objective_value": 0.41204145519773916,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8997,
+      "cpu_s": 80.324757905,
+      "status": "ok",
+      "area": 0.3927248012433306,
+      "objective_value": 0.3927248012433306,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8998,
+      "cpu_s": 80.345453686,
+      "status": "ok",
+      "area": 0.39668848740748835,
+      "objective_value": 0.39668848740748835,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 8999,
+      "cpu_s": 80.35613661200001,
+      "status": "ok",
+      "area": 0.3983992881139115,
+      "objective_value": 0.3983992881139115,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9000,
+      "cpu_s": 80.36645081800002,
+      "status": "ok",
+      "area": 0.39362212271652824,
+      "objective_value": 0.39362212271652824,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9001,
+      "cpu_s": 80.37845158400002,
+      "status": "ok",
+      "area": 0.396031996925036,
+      "objective_value": 0.396031996925036,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9002,
+      "cpu_s": 80.389241221,
+      "status": "ok",
+      "area": 0.39432092311487843,
+      "objective_value": 0.39432092311487843,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9003,
+      "cpu_s": 80.400327711,
+      "status": "ok",
+      "area": 0.40869571325159165,
+      "objective_value": 0.40869571325159165,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9004,
+      "cpu_s": 80.411142965,
+      "status": "ok",
+      "area": 0.3938861745541699,
+      "objective_value": 0.3938861745541699,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9005,
+      "cpu_s": 80.42153000400002,
+      "status": "ok",
+      "area": 0.3948285390596613,
+      "objective_value": 0.3948285390596613,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9006,
+      "cpu_s": 80.433396091,
+      "status": "ok",
+      "area": 0.39401615717634003,
+      "objective_value": 0.39401615717634003,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9007,
+      "cpu_s": 80.445667551,
+      "status": "ok",
+      "area": 0.3968073307707247,
+      "objective_value": 0.3968073307707247,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9008,
+      "cpu_s": 80.45615792100001,
+      "status": "ok",
+      "area": 0.4028914805932239,
+      "objective_value": 0.4028914805932239,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9009,
+      "cpu_s": 80.4664844,
+      "status": "ok",
+      "area": 0.40501976392979505,
+      "objective_value": 0.40501976392979505,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9010,
+      "cpu_s": 80.47779842999999,
+      "status": "ok",
+      "area": 0.4010581555276892,
+      "objective_value": 0.4010581555276892,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9011,
+      "cpu_s": 80.48800408500001,
+      "status": "ok",
+      "area": 0.40563992830510337,
+      "objective_value": 0.40563992830510337,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9012,
+      "cpu_s": 80.497754127,
+      "status": "ok",
+      "area": 0.40124689014476994,
+      "objective_value": 0.40124689014476994,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9013,
+      "cpu_s": 80.50809532699999,
+      "status": "ok",
+      "area": 0.3978548938741406,
+      "objective_value": 0.3978548938741406,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9014,
+      "cpu_s": 80.519804345,
+      "status": "ok",
+      "area": 0.6885517135281387,
+      "objective_value": 0.6885517135281387,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9015,
+      "cpu_s": 80.53020941200002,
+      "status": "ok",
+      "area": 0.40665626874452376,
+      "objective_value": 0.40665626874452376,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9016,
+      "cpu_s": 80.542201241,
+      "status": "ok",
+      "area": 0.39585724110468273,
+      "objective_value": 0.39585724110468273,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9017,
+      "cpu_s": 80.55153343300002,
+      "status": "ok",
+      "area": 0.4069924722956971,
+      "objective_value": 0.4069924722956971,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9018,
+      "cpu_s": 80.56356407700001,
+      "status": "ok",
+      "area": 0.39296295655831975,
+      "objective_value": 0.39296295655831975,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9019,
+      "cpu_s": 80.57426216,
+      "status": "ok",
+      "area": 0.3967717370783339,
+      "objective_value": 0.3967717370783339,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9020,
+      "cpu_s": 80.58202241600002,
+      "status": "ok",
+      "area": 0.4138551918610107,
+      "objective_value": 0.4138551918610107,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9021,
+      "cpu_s": 80.59331647700002,
+      "status": "ok",
+      "area": 0.39491993146388416,
+      "objective_value": 0.39491993146388416,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9022,
+      "cpu_s": 80.60590741,
+      "status": "ok",
+      "area": 0.3958659657872287,
+      "objective_value": 0.3958659657872287,
+      "min_area_so_far": 0.39193031020543395
+    },
+    {
+      "call": 9023,
+      "cpu_s": 80.61653882899999,
+      "status": "ok",
+      "area": 0.391451428437611,
+      "objective_value": 0.391451428437611,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9024,
+      "cpu_s": 80.62743439500001,
+      "status": "ok",
+      "area": 0.5562941048351016,
+      "objective_value": 0.5562941048351016,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9025,
+      "cpu_s": 80.63962341900002,
+      "status": "ok",
+      "area": 0.39409813068865734,
+      "objective_value": 0.39409813068865734,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9026,
+      "cpu_s": 80.65092878200001,
+      "status": "ok",
+      "area": 0.39855186463397124,
+      "objective_value": 0.39855186463397124,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9027,
+      "cpu_s": 80.65746980499999,
+      "status": "ok",
+      "area": 0.3920521958813093,
+      "objective_value": 0.3920521958813093,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9028,
+      "cpu_s": 80.671300031,
+      "status": "ok",
+      "area": 0.4049667431607376,
+      "objective_value": 0.4049667431607376,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9029,
+      "cpu_s": 80.68128700800001,
+      "status": "ok",
+      "area": 0.3949796065932607,
+      "objective_value": 0.3949796065932607,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9030,
+      "cpu_s": 80.69197679,
+      "status": "ok",
+      "area": 0.39222134100051376,
+      "objective_value": 0.39222134100051376,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9031,
+      "cpu_s": 80.703294461,
+      "status": "ok",
+      "area": 0.45840149079674275,
+      "objective_value": 0.45840149079674275,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9032,
+      "cpu_s": 80.711051232,
+      "status": "ok",
+      "area": 0.3982859547065718,
+      "objective_value": 0.3982859547065718,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9033,
+      "cpu_s": 80.72590925300001,
+      "status": "ok",
+      "area": 0.40010002047570165,
+      "objective_value": 0.40010002047570165,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9034,
+      "cpu_s": 80.737567046,
+      "status": "ok",
+      "area": 0.3945353219528599,
+      "objective_value": 0.3945353219528599,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9035,
+      "cpu_s": 80.74660380300001,
+      "status": "ok",
+      "area": 0.40237614761761187,
+      "objective_value": 0.40237614761761187,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9036,
+      "cpu_s": 80.759806743,
+      "status": "ok",
+      "area": 0.39546649011716467,
+      "objective_value": 0.39546649011716467,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9037,
+      "cpu_s": 80.770891725,
+      "status": "ok",
+      "area": 0.5054103171273493,
+      "objective_value": 0.5054103171273493,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9038,
+      "cpu_s": 80.78187081400002,
+      "status": "ok",
+      "area": 0.40624294581344994,
+      "objective_value": 0.40624294581344994,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9039,
+      "cpu_s": 80.788676456,
+      "status": "ok",
+      "area": 0.39636199986753473,
+      "objective_value": 0.39636199986753473,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9040,
+      "cpu_s": 80.802648257,
+      "status": "ok",
+      "area": 0.3924353856575456,
+      "objective_value": 0.3924353856575456,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9041,
+      "cpu_s": 80.81392381300002,
+      "status": "ok",
+      "area": 0.3973343109790302,
+      "objective_value": 0.3973343109790302,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9042,
+      "cpu_s": 80.824603869,
+      "status": "ok",
+      "area": 0.41970250898567635,
+      "objective_value": 0.41970250898567635,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9043,
+      "cpu_s": 80.830459181,
+      "status": "ok",
+      "area": 0.42674160287509405,
+      "objective_value": 0.42674160287509405,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9044,
+      "cpu_s": 80.84451326100002,
+      "status": "ok",
+      "area": 0.3965470679982753,
+      "objective_value": 0.3965470679982753,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9045,
+      "cpu_s": 80.85472264900001,
+      "status": "ok",
+      "area": 0.8094868857965419,
+      "objective_value": 0.8094868857965419,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9046,
+      "cpu_s": 80.867115271,
+      "status": "ok",
+      "area": 0.39494207776627505,
+      "objective_value": 0.39494207776627505,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9047,
+      "cpu_s": 80.87927955100001,
+      "status": "ok",
+      "area": 0.4111629360059877,
+      "objective_value": 0.4111629360059877,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9048,
+      "cpu_s": 80.89084868000002,
+      "status": "ok",
+      "area": 0.39925507601887744,
+      "objective_value": 0.39925507601887744,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9049,
+      "cpu_s": 80.90244264000002,
+      "status": "ok",
+      "area": 0.392588726756702,
+      "objective_value": 0.392588726756702,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9050,
+      "cpu_s": 80.912520351,
+      "status": "ok",
+      "area": 0.40758022238218117,
+      "objective_value": 0.40758022238218117,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9051,
+      "cpu_s": 80.92396381900001,
+      "status": "ok",
+      "area": 0.5303880274573921,
+      "objective_value": 0.5303880274573921,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9052,
+      "cpu_s": 80.934069578,
+      "status": "ok",
+      "area": 0.4004774861217654,
+      "objective_value": 0.4004774861217654,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9053,
+      "cpu_s": 80.94661203900002,
+      "status": "ok",
+      "area": 0.46461668971446196,
+      "objective_value": 0.46461668971446196,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9054,
+      "cpu_s": 80.95513805899999,
+      "status": "ok",
+      "area": 0.8105674782012114,
+      "objective_value": 0.8105674782012114,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9055,
+      "cpu_s": 80.968104352,
+      "status": "ok",
+      "area": 0.4069703803773185,
+      "objective_value": 0.4069703803773185,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9056,
+      "cpu_s": 80.978669654,
+      "status": "ok",
+      "area": 0.400493413607141,
+      "objective_value": 0.400493413607141,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9057,
+      "cpu_s": 80.990650963,
+      "status": "ok",
+      "area": 0.4066926100075108,
+      "objective_value": 0.4066926100075108,
+      "min_area_so_far": 0.391451428437611
+    },
+    {
+      "call": 9058,
+      "cpu_s": 81.001357733,
+      "status": "ok",
+      "area": 0.40020445352081935,
+      "objective_value": 0.40020445352081935,
+      "min_area_so_far": 0.391451428437611
+    }
+  ],
+  "eval_log_dropped": 8930,
+  "cross_cutoff_evals_excluded": 1,
+  "selected_params": [
+    1.6012216816777607,
+    -0.4756172812231768,
+    -0.7961594585519647,
+    0.7953622028214506,
+    0.36887916608075244,
+    -0.9868579317265099,
+    0.9103097932336315,
+    -0.13176539583984598,
+    0.05702251316217799,
+    0.07170366040516463,
+    -0.07637181087031475,
+    -0.0639745693535877,
+    0.2710721321296158
+  ],
+  "selected_search_area": 0.391451428437611,
+  "optimizer_terminated_before_deadline": false,
+  "validation": {
+    "status": "ok",
+    "raw": [
+      {
+        "step_fraction": 0.0001,
+        "scale": 274877906944,
+        "status": "ok",
+        "eps": 0.005,
+        "geometry_backend": "pyclipper",
+        "backend_version": "1.4.0",
+        "max_step": 0.002069296283177553,
+        "polygon_count": 1598,
+        "primitive_count": 126,
+        "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+        "max_corner_radius": 0.9341458197663697,
+        "numeric_outer_area": 0.35652550989003473,
+        "wall_s": 1.7874846999911824,
+        "cpu_s": 1.4961472909999998
+      },
+      {
+        "step_fraction": 0.0001,
+        "scale": 1099511627776,
+        "status": "ok",
+        "eps": 0.005,
+        "geometry_backend": "pyclipper",
+        "backend_version": "1.4.0",
+        "max_step": 0.002069296283177553,
+        "polygon_count": 1598,
+        "primitive_count": 126,
+        "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+        "max_corner_radius": 0.9341458197663697,
+        "numeric_outer_area": 0.3565255098722796,
+        "wall_s": 1.6043836530006956,
+        "cpu_s": 1.4271553860000097
+      },
+      {
+        "step_fraction": 5e-05,
+        "scale": 274877906944,
+        "status": "ok",
+        "eps": 0.005,
+        "geometry_backend": "pyclipper",
+        "backend_version": "1.4.0",
+        "max_step": 0.001463213401486355,
+        "polygon_count": 2238,
+        "primitive_count": 126,
+        "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+        "max_corner_radius": 0.9341458197663697,
+        "numeric_outer_area": 0.35617632849391656,
+        "wall_s": 2.7479394270048942,
+        "cpu_s": 2.7454068989999882
+      },
+      {
+        "step_fraction": 5e-05,
+        "scale": 1099511627776,
+        "status": "ok",
+        "eps": 0.005,
+        "geometry_backend": "pyclipper",
+        "backend_version": "1.4.0",
+        "max_step": 0.001463213401486355,
+        "polygon_count": 2238,
+        "primitive_count": 126,
+        "limitation": "Floating poses, trigonometry and heuristic roundoff padding are not rigorously outward certified; numeric_outer_area is a numerical outer approximation, not a strict area bound.",
+        "max_corner_radius": 0.9341458197663697,
+        "numeric_outer_area": 0.35617632847669445,
+        "wall_s": 2.7528843699983554,
+        "cpu_s": 2.750294186000019
+      }
+    ],
+    "relative_tolerance": 0.005,
+    "validation_cpu_s": 8.424504341000016,
+    "numeric_outer_area_range": [
+      0.35617632847669445,
+      0.35652550989003473
+    ],
+    "relative_discrepancy": 0.0009794009226660463
+  },
+  "validation_cpu_s": 8.425589934000016,
+  "validation_wall_s": 8.898357808007859,
+  "search_cpu_s": 81.000380134,
+  "search_wall_s": 95.401707935991,
+  "total_cpu_s": 89.430366423,
+  "misc_cpu_s": 0.0010573440000030132,
+  "wall_s": 104.30869433899352,
+  "overshoot_cpu_s": 0.0,
+  "gates": {
+    "population_initialized": true,
+    "validation_quality_ok": true,
+    "within_total_budget": true
+  },
+  "publication_note": "total_cpu_s is re-measured after the first publication write; a single bounded rewrite keeps the record honest and demotes a score to over_budget when that measurement exceeds B. The residual CPU of the very last rewrite itself is below the gate granularity.",
+  "cpu_offset_s": 114.60130086,
+  "numeric_outer_area": 0.35652550989003473
+}

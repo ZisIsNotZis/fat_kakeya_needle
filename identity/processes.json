@@ -1,0 +1,26 @@
+[
+  {
+    "agent": "/",
+    "pid": 35844,
+    "created": 1796262940.4997652,
+    "started_at": "2026-12-03T01:55:40.497237+00:00",
+    "argv": [
+      "bash",
+      "-lc",
+      "bash /mnt/d/vibe/fat_kakeya_needle/.tmp/build_identity.sh"
+    ],
+    "cwd": "D:\\vibe\\fat_kakeya_needle",
+    "output": "D:\\vibe\\fat_kakeya_needle\\.praxis2\\process\\bash\\run-process-aoz8pqmg.txt",
+    "call_id": "call_00_6y6al338ma7302mhhb1e76h1",
+    "interval": 300,
+    "deadline": 180,
+    "cursor": 0,
+    "warned": false,
+    "reason": "Rebuild the identity snapshot including WAL state.",
+    "spawn_path": ".",
+    "stdin": null,
+    "temporary": "D:\\vibe\\fat_kakeya_needle\\.tmp\\praxis2\\run-w6mx5lmx",
+    "uses_default_deadline": true,
+    "output_chars": 900
+  }
+]
